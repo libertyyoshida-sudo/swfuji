@@ -27,7 +27,7 @@ document.querySelectorAll('[data-event]').forEach(b=>b.onclick=()=>writeEvent(b.
 const get=id=>document.getElementById(id);
 if(get('copy-caption'))get('copy-caption').onclick=()=>copy(get('post-caption').textContent);
 if(get('copy-utm'))get('copy-utm').onclick=()=>copy(linkCopy());
-if(get('campaign-name'))get('campaign-name').onchange=e=>{state.campaign=e.target.value||'fuji-deep-story';render()};
+if(get('campaign-name'))get('campaign-name').onchange=e=>{state.campaign=(e.target.value||'fuji-deep-story').replace(/[^a-zA-Z0-9_-]/g,'-').slice(0,64);render()};
 if(get('copy-campaign'))get('copy-campaign').onclick=()=>copy(linkCopy());
 if(get('copy-business-caption'))get('copy-business-caption').onclick=()=>copy(demoCaption(merchant(),state.platform,'en'));
 if(get('mark-ready'))get('mark-ready').onclick=()=>writeEvent('post_prepared');
