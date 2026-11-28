@@ -18,3 +18,6 @@
 
 ## 地域横展開
 地域追加は `docs/multi-region.md` を読み、地域/スポットIDと旅程・地図クエリを共通化すること。富士市のデモ予約・ダミー属性は他地域へコピーしない。サイトの `?area=` と各種localStorageの既存利用に注意。
+
+## 天候に左右されない12地域旅程
+次期改修時は `docs/weather-first-regions.md` と `src/region-weather.mjs` を先に読み、屋外第一想起と雨天代替候補のIDが実在することを必ずテストする。host idea は実在ホストを意味しない。

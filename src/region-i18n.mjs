@@ -18,6 +18,28 @@ export const regionTranslations={
 'shizuoka-mochimune':[['Mochimune Fishing Port Walk','모치무네 항구 산책','用宗渔港漫步','用宗漁港漫步'],['Walk through a small working port and discover local food.','작은 항구에서 현지 음식을 즐겨보세요.','漫步小渔港，发现当地美食。','漫步小漁港，發現在地美食。']],
 'shizuoka-okushizu':[['Okushizu Mountain Villages','오쿠시즈 산촌','奥静冈山村与峡谷','奧靜岡山村與峽谷'],['Explore villages and valleys deep in Shizuoka’s mountains.','시즈오카의 산골 마을과 계곡을 탐험합니다.','探索静冈深山里的村落与峡谷。','探索靜岡深山裡的村落與峽谷。']],
 'shizuoka-miho':[['Miho Pine Grove','미호노 마쓰바라','三保松原','三保松原'],['Pines, coastline and views of Mt. Fuji on clear days.','소나무 숲과 해변, 맑은 날의 후지산 전망.','松林、海岸与晴天的富士山景色。','松林、海岸與晴天的富士山景色。']],
+'shizuoka-museum':[["Shizuoka City Museum of Art","시즈오카시 미술관","静冈市美术馆","靜岡市美術館"],["Indoor exhibitions near Shizuoka Station.","시즈오카역 근처의 실내 미술 전시.","静冈站附近的室内美术展览。","靜岡站附近的室內美術展覽。"]],
+'mishima-skywalk':[["Mishima Skywalk","미시마 스카이워크","三岛天空步道","三島天空步道"],["A suspension bridge with views of Mt. Fuji on clear days.","맑은 날 후지산을 볼 수 있는 출렁다리.","晴天可观赏富士山的吊桥。","晴天可觀賞富士山的吊橋。"]],
+'mishima-sano':[["Sano Art Museum","사노 미술관","佐野美术馆","佐野美術館"],["Enjoy indoor exhibitions of art.","실내에서 미술 전시를 감상하세요.","欣赏室内艺术展览。","欣賞室內藝術展覽。"]],
+'mishima-genbei':[["Genbei River Walk","겐베이강 산책","源兵卫川漫步","源兵衛川漫步"],["Walk by a clear spring-fed stream.","맑은 샘물이 흐르는 강변 산책.","沿清澈溪流散步。","沿清澈溪流散步。"]],
+'shimada-horai':[["Horai Bridge","호라이바시 다리","蓬莱桥","蓬萊橋"],["A wooden footbridge crossing the Oi River.","오이강을 가로지르는 목조 보행교.","横跨大井川的木桥。","橫跨大井川的木橋。"]],
+'shimada-tea':[["Tea Museum, Shizuoka","시즈오카 차 박물관","静冈茶之都博物馆","靜岡茶之都博物館"],["Learn about Japanese tea culture indoors.","실내에서 일본 차 문화를 배웁니다.","在室内了解日本茶文化。","在室內了解日本茶文化。"]],
+'shimada-oyaizu':[["Oigawa Railway & River Heritage","오이가와 철도와 강 문화","大井川铁路与河流文化","大井川鐵路與河流文化"],["Discover trains and Oi River landscapes.","열차와 오이강의 풍경을 찾아보세요.","探索铁路与大井川风景。","探索鐵路與大井川風景。"]],
+'yaizu-takakusa':[["Mt. Takakusa & Mankampo Views","다카쿠사산·만칸포 전망","高草山与满观峰眺望","高草山與滿觀峰眺望"],["Mountain views of Suruga Bay and Mt. Fuji when clear.","맑은 날 스루가만과 후지산 전망.","晴天眺望骏河湾与富士山。","晴天眺望駿河灣與富士山。"]],
+'yaizu-deepsea':[["Suruga Bay Deep Seawater Museum","스루가만 해양심층수 박물관","骏河湾深层水博物馆","駿河灣深層水博物館"],["Indoor displays about deep seawater.","해양심층수를 알아보는 실내 전시.","了解深层海水的室内展览。","了解深層海水的室內展覽。"]],
+'yaizu-fish':[["Yaizu Fish Center","야이즈 수산시장","烧津鱼市场","燒津魚市場"],["Discover local seafood and shops under cover.","실내에서 현지 해산물과 가게를 둘러보세요.","在室内寻找当地海鲜美食。","在室內尋找當地海鮮美食。"]],
+'makinohara-shizunami':[["Shizunami Beach","시즈나미 해변","静波海岸","靜波海岸"],["Coastal scenery affected by wind and weather.","날씨와 바람에 좌우되는 해변 풍경.","天气与风浪影响的海岸风景。","天氣與風浪影響的海岸風景。"]],
+'makinohara-tea':[["Grinpia Makinohara Tea Experience","그린피아 마키노하라 차 체험","牧之原茶体验","牧之原茶體驗"],["Learn about local tea indoors when available.","실내에서 지역 차 문화를 체험하세요.","在室内体验当地茶文化。","在室內體驗當地茶文化。"]],
+'makinohara-sagara':[["Sagara Coast","사가라 해안","相良海岸","相良海岸"],["Explore a quiet stretch of coastline.","조용한 해안가를 둘러보세요.","探索宁静的海岸。","探索寧靜的海岸。"]],
+'fujieda-rengeji':[["Rengejiike Park","렌게지이케 공원","莲华寺池公园","蓮華寺池公園"],["Walk by a lake with seasonal flowers.","계절 꽃이 피는 호숫가를 산책하세요.","在季节花卉环绕的湖畔散步。","在季節花卉環繞的湖畔散步。"]],
+'fujieda-museum':[["Fujieda History & Literature Museum","후지에다 향토박물관·문학관","藤枝历史与文学馆","藤枝歷史與文學館"],["Explore local history and literature indoors.","실내에서 지역 역사와 문학을 탐방하세요.","在室内了解当地历史与文学。","在室內了解當地歷史與文學。"]],
+'fujieda-ramen':[["Fujieda Morning Ramen","후지에다 아침 라멘","藤枝早晨拉面","藤枝早晨拉麵"],["Try a local morning noodle tradition.","지역의 아침 라멘 문화를 체험하세요.","体验当地清晨吃拉面的文化。","體驗當地清晨吃拉麵的文化。"]],
+'kakegawa-castle':[["Kakegawa Castle","가케가와성","挂川城","掛川城"],["Explore the castle and its surroundings.","성과 주변 거리를 탐방하세요.","探索古城及周边街道。","探索古城及周邊街道。"]],
+'kakegawa-birds':[["Kakegawa Kachoen Bird Park","가케가와 화조원","挂川花鸟园","掛川花鳥園"],["Discover birds and flowers in mostly sheltered areas.","실내 중심 공간에서 새와 꽃을 만나보세요.","在主要为室内的区域观赏鸟类和花卉。","在主要為室內的區域觀賞鳥類和花卉。"]],
+'kakegawa-tea':[["Kakegawa Tea Tasting","가케가와 차 시음","挂川茶品饮","掛川茶品飲"],["Find local tea tasting options.","지역 차 시음 체험을 찾아보세요.","寻找当地茶品饮体验。","尋找當地茶品飲體驗。"]],
+'iwata-shishigahana':[["Shishigahana Park","시시가하나 공원","狮子鼻公园","獅子鼻公園"],["Hike through rocky trails and forest in good weather.","좋은 날씨에 바위산과 숲길을 탐방하세요.","天气良好时探索岩石与森林步道。","天氣良好時探索岩石與森林步道。"]],
+'iwata-fragrance':[["Iwata Fragrance Museum","이와타 향기 박물관","磐田香气博物馆","磐田香氣博物館"],["Discover the culture of fragrance indoors.","실내에서 향기의 문화를 알아보세요.","在室内探索香气文化。","在室內探索香氣文化。"]],
+'iwata-heritage':[["Mitsuke Historic District","미쓰케 역사 거리","见付宿历史街区","見付宿歷史街區"],["Walk through an old Tokaido post town.","옛 도카이도 역참 마을을 거닐어 보세요.","漫步旧东海道驿站街区。","漫步舊東海道驛站街區。"]],
 'shizuoka-shizuoka-center':[['Sunpu Castle Park','슨푸성 공원','骏府城公园','駿府城公園'],['Explore Tokugawa-era heritage in central Shizuoka.','시즈오카 도심의 도쿠가와 시대 역사.','探索静冈市中心的德川时代历史。','探索靜岡市中心的德川時代歷史。']]
 };
 const idx={'en':0,'ko':1,'zh-CN':2,'zh-TW':3};
@@ -27,6 +49,13 @@ export function localizeRegionSpot(spot,locale){
  return {...spot,title:info[0][i],description:info[1][i]};
 }
 const areaCopyMap={
+mishima:{en:["Water views and hidden art, even under clouds.","Outdoor landmark · indoor surprises"],ko:["미시마의 물과 숨은 예술을 발견하세요.","야외 명소 · 실내 체험"],'zh-CN':["水景与小众艺术，阴天也精彩。","户外名胜与室内体验"],'zh-TW':["水景與小眾藝術，陰天也精彩。","戶外名勝與室內體驗"]},
+shimada:{en:["Bridges, tea and river stories.","Outdoor landmark · indoor surprises"],ko:["다리와 차, 강의 이야기를 만나보세요.","야외 명소 · 실내 체험"],'zh-CN':["桥梁、茶香与河流故事。","户外名胜与室内体验"],'zh-TW':["橋樑、茶香與河流故事。","戶外名勝與室內體驗"]},
+yaizu:{en:["Seafood and marine life beyond the view.","Outdoor landmark · indoor surprises"],ko:["바다 전망 너머 해산물과 항구 문화.","야외 명소 · 실내 체험"],'zh-CN':["不只海景，还有海鲜与海洋文化。","户外名胜与室内体验"],'zh-TW':["不只海景，還有海鮮與海洋文化。","戶外名勝與室內體驗"]},
+makinohara:{en:["Tea beyond the beach when the weather changes.","Outdoor landmark · indoor surprises"],ko:["바다 날씨가 나빠도 차 문화를 즐기세요.","야외 명소 · 실내 체험"],'zh-CN':["海边天气不好时，体验当地茶文化。","户外名胜与室内体验"],'zh-TW':["海邊天氣不好時，體驗在地茶文化。","戶外名勝與室內體驗"]},
+fujieda:{en:["Flowers, morning ramen and local stories.","Outdoor landmark · indoor surprises"],ko:["꽃과 아침 라멘, 동네 이야기.","야외 명소 · 실내 체험"],'zh-CN':["花卉、晨间拉面与当地故事。","户外名胜与室内体验"],'zh-TW':["花卉、晨間拉麵與在地故事。","戶外名勝與室內體驗"]},
+kakegawa:{en:["A castle, flowers, birds and local tea.","Outdoor landmark · indoor surprises"],ko:["성, 꽃과 새, 차의 도시.","야외 명소 · 실내 체험"],'zh-CN':["古城、花鸟与茶文化。","户外名胜与室内体验"],'zh-TW':["古城、花鳥與茶文化。","戶外名勝與室內體驗"]},
+iwata:{en:["Forest trails and the culture of fragrance.","Outdoor landmark · indoor surprises"],ko:["숲길과 향기 문화를 만나는 도시.","야외 명소 · 실내 체험"],'zh-CN':["森林步道与香气文化。","户外名胜与室内体验"],'zh-TW':["森林步道與香氣文化。","戶外名勝與室內體驗"]},
 fujinomiya:{en:['Waterfalls, spring water and local food at the foothills.','Shiraito Falls · Lake Tanuki · Sengen Shrine · Asagiri'],ko:['폭포와 샘물, 음식으로 만나는 후지산 기슭.','시라이토 폭포 · 다누키호 · 센겐 신사'], 'zh-CN':['在山麓品味瀑布、涌泉与美食。','白丝瀑布 · 田贯湖 · 浅间大社'], 'zh-TW':['在山麓品味瀑布、湧泉與美食。','白絲瀑布 · 田貫湖 · 淺間大社']},
 susono:{en:['Quiet forests, falls and mountain heritage.','Goryu Falls · Suyama Shrine · Forest walks'],ko:['조용한 숲, 폭포와 후지산의 역사.','고류 폭포 · 스야마 신사 · 숲길'], 'zh-CN':['宁静森林、瀑布与山岳文化。','五龙瀑布 · 须山神社 · 森林步道'], 'zh-TW':['寧靜森林、瀑布與山岳文化。','五龍瀑布 · 須山神社 · 森林步道']},
 oyama:{en:['Historic mountain passes and local legends.','Chikai-no-Oka · Ashigara Pass · Subashiri Shrine'],ko:['옛 산길과 지역 전설을 따라.','치카이노오카 · 아시가라 고개 · 스바시리 신사'], 'zh-CN':['追寻古老山路与当地传说。','誓言之丘 · 足柄山口 · 须走神社'], 'zh-TW':['追尋古老山路與在地傳說。','誓言之丘 · 足柄山口 · 須走神社']},
