@@ -47,3 +47,10 @@ ShareProvider：コピーとInstagramリンクのみ。投稿の自動化や投�
 - `src/logic.mjs`の既存旅程選択を引き続き使う。移動時間・営業・実レストラン価格の最適化は未実装。
 - Google Mapsの検索／複数経由地リンクはURL方式でAPIキー不要。実位置情報は送らず、リンクを押した時だけ外部サイトへ遷移。
 - 細部は [deep-tourism.md](deep-tourism.md)。
+
+## v0.4 アウトドア・地域史
+- `src/outdoors.mjs` と `src/heritage.mjs` を読み込む。既存のIDベース旅程ロジックとGoogle Maps URLを再利用。
+- レンタル拠点は旅程の時間帯提案では除外し、詳細から外部の貸出案内に進める。
+- かぐや姫の竹採塚は伝承史跡、浅間/琴平/千人塚は考古学的古墳として別カテゴリ扱い。
+- 吉原の食事は価格マスタ未実装。商店街テーマを選んだ場合のみ食事候補を表示し、予算とは照合しない。
+- 詳細は [outdoor-heritage.md](outdoor-heritage.md)。
