@@ -62,3 +62,6 @@ ShareProvider：コピーとInstagramリンクのみ。投稿の自動化や投�
 
 ## v0.6 公式カメラとGoogle Mapsリンク検索
 `src/visit-tools.mjs` がカメラ公式URLと検索プリセット、`buildFujiMapsSearch()` を保持。`index.html` の tools 画面は外部サイトへリンクアウトし、画像取得やAPIキー不要のMVPとして実装する。サイト全体の参考比較は参照先を直接取得できなかったため、2つの明示機能のみ対応。[詳細](live-cameras-maps.md)。
+
+## v0.7 SNS成長デモの設計
+`growth.html`（全役割タブ）＋`src/growth-app.mjs`（UI）＋`src/growth-demo.mjs`（固定サンプルデータ、セグメント集計、UTMリンク生成）。旅行者の本体画面からリンクアウト。操作ログはブラウザのlocalStorageで模擬記録し架空集計と混ぜない。実計測のアーキテクチャ、属性の扱い、データ取得と同意、API要件は [docs/inbound-growth.md](inbound-growth.md) を参照。
