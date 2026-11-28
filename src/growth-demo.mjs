@@ -53,7 +53,7 @@ export function demoCaption(merchant,platform='Instagram',language='en'){
  return (language==='ja'?jp:language==='ko'?ko:en)+(platform==='YouTube'?'\n\n[Short video: 15–30 sec story + venue introduction]':'');
 }
 export function sampleEvent(kind,merchantId='m-factory'){
- if(!['visit','plan','click','booking'].includes(kind))throw Error('Invalid event kind');
+ if(!['visit','plan','click','booking','post_prepared'].includes(kind))throw Error('Invalid event kind');
  if(!sampleMerchants.some(m=>m.id===merchantId))throw Error('Invalid merchant');
  return {kind,merchantId,isDemo:true,at:'MVP-DEMO'};
 }
