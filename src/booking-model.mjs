@@ -1,7 +1,8 @@
 // Demo economics: all displayed prices are illustrative, no charge or payout takes place.
 // Traveler pays an intermediary booking fee; merchants and community hosts pay no platform fee.
 export const BOOKING_FEE_RATE=0.10;
-export const COMMUNITY_MATCH_FEE_YEN=300;
+export const MIN_SERVICE_FEE_YEN=1000;
+export const COMMUNITY_MATCH_FEE_YEN=MIN_SERVICE_FEE_YEN;
 export const TIP_CHOICES_YEN=[0,300,500,1000,2000];
 export const FREE_FEATURES=[
 '観光・飲食店・写真スポット・定点カメラの閲覧',
@@ -10,14 +11,16 @@ export const FREE_FEATURES=[
 'SNS投稿文作成・口コミリンク'
 ];
 export function money(n){if(!Number.isInteger(n)||n<0)throw Error('Invalid amount');return n;}
-export function bookingQuote({kind='experience',basePriceYen=0,guests=1,tipYen=0}={}){
- money(basePriceYen); money(tipYen);
+export function bookingQuote({kind='experience',basePriceYen=0,guideCostYen=0,guests=1,tipYen=0}={}){
+ money(basePriceYen); money(guideCostYen); money(tipYen);
  if(!Number.isInteger(guests)||guests<1||guests>20)throw Error('Invalid guests');
  if(!['experience','community'].includes(kind))throw Error('Invalid kind');
  if(!TIP_CHOICES_YEN.includes(tipYen))throw Error('Invalid tip choice');
- const subtotal=kind==='community'?0:basePriceYen*guests;
- const bookingFee=kind==='community'?COMMUNITY_MATCH_FEE_YEN:Math.round(subtotal*BOOKING_FEE_RATE);
- return {kind,subtotal,bookingFee,tipYen,totalYen:subtotal+bookingFee+tipYen,
+ const travelerCostYen=kind==='community'?0:basePriceYen*guests;
+ const hostCostYen=kind==='community'?0:guideCostYen;
+ const subtotal=travelerCostYen+hostCostYen;
+ const bookingFee=Math.max(MIN_SERVICE_FEE_YEN,Math.round(subtotal*BOOKING_FEE_RATE));
+ return {kind,travelerCostYen,hostCostYen,subtotal,bookingFee,tipYen,totalYen:subtotal+bookingFee+tipYen,
    platformRevenueYen:bookingFee,guideTipYen:tipYen,status:'demo_unpaid',isDemo:true};
 }
 export function bookingFeeRevenue(quotes){
