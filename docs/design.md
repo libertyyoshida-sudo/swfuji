@@ -72,3 +72,10 @@ ShareProvider：コピーとInstagramリンクのみ。投稿の自動化や投�
 - `index.html` の `state.area` と `activeSpots()` により旅程生成・探索を地域限定、`area` URLとlocalStorageが地域を保持。地域切替時にプランをリセット。
 - `growth.html?role=regions` は準備状況・新地域への入口。管理者に富士市以外の実データや架空予約を混在させない。
 - [運用設計](multi-region.md)。
+
+## v1.3 天候と第一想起の優先表示
+- `src/region-weather.mjs`: 12地域の代表屋外/雨天代替/ローカルホスト体験構想、`leadAttraction` と `chooseWeatherCandidates`。
+- `src/regions.mjs`: 12地域マスタ、追加の21スポットと屋内代替を登録。全て予約未接続。
+- `src/logic.mjs`: 希望体験を旅程内で優先表示する `highlightIds` を追加、雨天では既存ガードにより屋外を除外。
+- `index.html`: 地域カード、天気と滞在時間の切替、屋外/雨天スポット2カード、地元ホストの外部デモリンク。
+- 詳細は [weather-first-regions.md](weather-first-regions.md)。
