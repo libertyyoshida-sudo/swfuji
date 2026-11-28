@@ -1,6 +1,24 @@
 // MVP multilingual editorial labels. Data IDs/map coordinates remain language-neutral.
 // Full native review of historical explanations is required before commercial launch.
 export const regionTranslations={
+'gifu-kinkazan':[["Mt. Kinka & Gifu Castle View","긴카산·기후성 전망","金华山与岐阜城眺望","金華山與岐阜城眺望"],["See the city from the mountain; Gifu Castle keep is closed for renovations.","산 위에서 도시를 내려다봅니다. 기후성 천수각은 보수 휴관 중입니다.","从山顶眺望城市。岐阜城天守阁正在整修休馆。","從山頂眺望城市。岐阜城天守閣正在整修休館。"]],
+'gifu-museum':[["Gifu City Museum of History","기후시 역사박물관","岐阜市历史博物馆","岐阜市歷史博物館"],["Explore the city’s Sengoku-era history indoors.","실내에서 전국시대 기후 역사를 알아보세요.","在室内了解岐阜的战国历史。","在室內了解岐阜的戰國歷史。"]],
+'gifu-ukai':[["Nagaragawa Cormorant Fishing Museum","나가라가와 우카이 박물관","长良川鸬鹚捕鱼博物馆","長良川鸕鶿捕魚博物館"],["Learn about the Nagaragawa River and cormorant fishing culture.","나가라강의 전통 가마우지 낚시를 알아보세요.","了解长良川的传统鸬鹚捕鱼文化。","了解長良川的傳統鸕鶿捕魚文化。"]],
+'hashima-takehana':[["Takehana Betsuin Wisteria","다케하나 별원 등나무","竹鼻别院紫藤","竹鼻別院紫藤"],["See the seasonal wisteria and historic temple town.","계절 등나무꽃과 옛 사찰 거리를 둘러보세요.","欣赏季节紫藤花与古老寺院街区。","欣賞季節紫藤花與古老寺院街區。"]],
+'hashima-museum':[["Hashima History and Film Museum","하시마 역사민속·영화자료관","羽岛历史与电影资料馆","羽島歷史與電影資料館"],["Discover local history and cinema culture indoors.","실내에서 지역 역사와 영화 문화를 만나보세요.","在室内探索当地历史与电影文化。","在室內探索當地歷史與電影文化。"]],
+'hashima-town':[["Takehana Old Town Walk","다케하나 옛 거리 산책","竹鼻老街漫步","竹鼻老街漫步"],["Walk through old streets and neighborhood shops.","옛 거리와 동네 상점을 산책하세요.","漫步老街与当地商店。","漫步老街與在地商店。"]],
+'ogaki-suimon':[["Suimon River Walk","스이몬강 산책","水门川漫步","水門川漫步"],["Enjoy waterways and old-town scenery.","물길과 옛 시가지 풍경을 즐겨보세요.","欣赏水路与古老街景。","欣賞水路與古老街景。"]],
+'ogaki-basho':[["Oku-no-Hosomichi Journey Museum","오쿠노호소미치 무스비노치 기념관","奥之细道终点纪念馆","奧之細道終點紀念館"],["Discover the poet Basho’s travels in indoor exhibits.","실내 전시로 시인 바쇼의 여행을 따라가 보세요.","通过室内展览了解诗人芭蕉的旅程。","透過室內展覽了解詩人芭蕉的旅程。"]],
+'ogaki-castle':[["Ogaki Castle and Old Town","오가키성·옛 거리","大垣城与城下町","大垣城與城下町"],["Explore castle-town streets and river culture.","성곽 도시의 골목과 물 문화를 둘러보세요.","探索城下町与水文化。","探索城下町與水文化。"]],
+'toyohashi-nonhoi':[["Nonhoi Park Zoo and Gardens","논호이 파크 동식물원","丰桥综合动植物公园","豐橋綜合動植物公園"],["Visit animals and gardens; much of the park is outdoors.","동물과 정원을 방문합니다. 야외 시설이 많습니다.","观看动物与庭园，大部分区域在户外。","觀賞動物與庭園，大部分區域在戶外。"]],
+'toyohashi-futagawa':[["Futagawa Post-Town Museum","후타가와 숙소 본진 자료관","二川宿本阵资料馆","二川宿本陣資料館"],["Explore a historic Edo-period inn and museum.","에도 시대 역참과 숙소의 역사를 알아보세요.","探索江户时代驿站与旅宿历史。","探索江戶時代驛站與旅宿歷史。"]],
+'toyohashi-nature-museum':[["Toyohashi Museum of Natural History","도요하시 자연사박물관","丰桥自然史博物馆","豐橋自然史博物館"],["Discover dinosaurs and natural history indoors.","실내에서 공룡과 자연사를 만나보세요.","在室内探索恐龙与自然历史。","在室內探索恐龍與自然歷史。"]],
+'anjo-denpark':[["Denpark Garden Park","안조 덴파크 정원","安城Denpark花园","安城Denpark花園"],["Enjoy flowers and gardens in good weather.","날씨가 좋을 때 꽃과 정원을 즐기세요.","天气好的时候欣赏花卉与庭园。","天氣好的時候欣賞花卉與庭園。"]],
+'anjo-history':[["Anjo History Museum","안조 역사박물관","安城市历史博物馆","安城市歷史博物館"],["Learn about Mikawa culture and everyday history indoors.","미카와의 문화와 생활사를 실내에서 알아보세요.","在室内了解三河文化与生活历史。","在室內了解三河文化與生活歷史。"]],
+'anjo-castle':[["Ansho Castle Ruins Park","안쇼성터 공원","安祥城址公园","安祥城址公園"],["Walk around a former castle site and local heritage.","옛 성터와 지역 유적을 둘러보세요.","漫步古城遗址与历史街区。","漫步古城遺址與歷史街區。"]],
+'maibara-ibuki':[["Mt. Ibuki Foothills","이부키산 산기슭","伊吹山山麓","伊吹山山麓"],["Explore the mountain scenery only in safe weather.","안전한 날씨에만 산의 풍경을 즐기세요.","仅在天气安全时观赏山地风景。","僅在天氣安全時觀賞山地風景。"]],
+'maibara-history':[["Kashiwabara Post Town Museum","가시와바라 숙소 역사관","柏原宿历史馆","柏原宿歷史館"],["Learn about the old Nakasendo travel route.","옛 나카센도 숙장길에 대해 알아보세요.","了解古中山道宿场文化。","了解古中山道宿場文化。"]],
+'maibara-samegai':[["Samegai Clear Stream Walk","사메가이 맑은 개울 산책","醒井清流漫步","醒井清流漫步"],["Follow a clear stream in a historic post town.","옛 역참 마을의 맑은 개울을 따라 걸어보세요.","沿古驿站的清流散步。","沿古驛站的清流散步。"]],
 'fujinomiya-shiraito':[['Shiraito Falls','시라이토 폭포','白丝瀑布','白絲瀑布'],['Waterfalls springing from volcanic rock at Mt. Fuji’s foothills.','후지산 기슭의 바위에서 흐르는 맑은 폭포.','从富士山麓岩壁涌出的瀑布。','從富士山麓岩壁湧出的瀑布。']],
 'fujinomiya-tanuki':[['Lake Tanuki Walk','다누키호 산책','田贯湖散步','田貫湖散步'],['Walk by a quiet lakeside with views of Mt. Fuji.','후지산이 보이는 조용한 호숫가 산책.','在可远眺富士山的湖畔漫步。','在可遠眺富士山的湖畔漫步。']],
 'fujinomiya-sengen':[['Fujisan Hongu Sengen Taisha Shrine','후지산 혼구 센겐 신사','富士山本宫浅间大社','富士山本宮淺間大社'],['Explore local Mt. Fuji faith and the Wakutama spring.','후지산 신앙과 와쿠타마 연못을 탐방합니다.','探索富士山信仰与涌玉池。','探索富士山信仰與湧玉池。']],
@@ -49,6 +67,12 @@ export function localizeRegionSpot(spot,locale){
  return {...spot,title:info[0][i],description:info[1][i]};
 }
 const areaCopyMap={
+gifu:{en:["Discover castle-town stories beyond the mountain view.","Local stories · indoor alternatives"],ko:["산의 전망 너머 성곽 도시의 역사를 만나보세요.","지역 이야기 · 실내 대안"],'zh-CN':["山景之外，探访战国城下町故事。","当地故事与室内体验"],'zh-TW':["山景之外，探訪戰國城下町故事。","在地故事與室內體驗"]},
+hashima:{en:["Stop for wisteria, festivals and a local town.","Local stories · indoor alternatives"],ko:["등나무와 축제의 도시에서 잠시 쉬어가세요.","지역 이야기 · 실내 대안"],'zh-CN':["为紫藤、祭典与当地生活停留。","当地故事与室内体验"],'zh-TW':["為紫藤、祭典與在地生活停留。","在地故事與室內體驗"]},
+ogaki:{en:["A watery old town with a traveler’s story.","Local stories · indoor alternatives"],ko:["물길과 여행자의 이야기가 있는 옛 도시.","지역 이야기 · 실내 대안"],'zh-CN':["水乡古城与旅人的故事。","当地故事与室内体验"],'zh-TW':["水鄉古城與旅人的故事。","在地故事與室內體驗"]},
+toyohashi:{en:["Animals, heritage and a surprising stopover.","Local stories · indoor alternatives"],ko:["동물과 옛 역참, 뜻밖의 여행지.","지역 이야기 · 실내 대안"],'zh-CN':["动物、古驿站与意外的精彩。","当地故事与室内体验"],'zh-TW':["動物、古驛站與意外的精彩。","在地故事與室內體驗"]},
+anjo:{en:["Gardens, local history and Mikawa culture.","Local stories · indoor alternatives"],ko:["정원과 미카와의 지역 역사.","지역 이야기 · 실내 대안"],'zh-CN':["庭园、地方历史与三河文化。","当地故事与室内体验"],'zh-TW':["庭園、地方歷史與三河文化。","在地故事與室內體驗"]},
+maibara:{en:["Mountain views and historic waterways.","Local stories · indoor alternatives"],ko:["산의 경치와 옛 물길.","지역 이야기 · 실내 대안"],'zh-CN':["山岳风景与历史水乡。","当地故事与室内体验"],'zh-TW':["山岳風景與歷史水鄉。","在地故事與室內體驗"]},
 mishima:{en:["Water views and hidden art, even under clouds.","Outdoor landmark · indoor surprises"],ko:["미시마의 물과 숨은 예술을 발견하세요.","야외 명소 · 실내 체험"],'zh-CN':["水景与小众艺术，阴天也精彩。","户外名胜与室内体验"],'zh-TW':["水景與小眾藝術，陰天也精彩。","戶外名勝與室內體驗"]},
 shimada:{en:["Bridges, tea and river stories.","Outdoor landmark · indoor surprises"],ko:["다리와 차, 강의 이야기를 만나보세요.","야외 명소 · 실내 체험"],'zh-CN':["桥梁、茶香与河流故事。","户外名胜与室内体验"],'zh-TW':["橋樑、茶香與河流故事。","戶外名勝與室內體驗"]},
 yaizu:{en:["Seafood and marine life beyond the view.","Outdoor landmark · indoor surprises"],ko:["바다 전망 너머 해산물과 항구 문화.","야외 명소 · 실내 체험"],'zh-CN':["不只海景，还有海鲜与海洋文化。","户外名胜与室内体验"],'zh-TW':["不只海景，還有海鮮與海洋文化。","戶外名勝與室內體驗"]},

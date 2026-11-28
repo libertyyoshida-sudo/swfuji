@@ -12,7 +12,13 @@ yaizu:{outdoorId:'yaizu-takakusa',fallbackIds:['yaizu-deepsea','yaizu-fish'],loc
 makinohara:{outdoorId:'makinohara-shizunami',fallbackIds:['makinohara-tea'],localHostIdea:'茶畑の仕事や地元の飲み方を、お茶好きの人に教わる。',outdoorStory:'海岸で遊びたかったのに、風と雨が強い…',badWeatherHook:'お茶の製造と味を知る屋内の過ごし方へ。'},
 fujieda:{outdoorId:'fujieda-rengeji',fallbackIds:['fujieda-museum','fujieda-ramen'],localHostIdea:'花と地元ラーメン文化を、藤枝の暮らしに詳しい人と巡る。',outdoorStory:'蓮華寺池の花や散策を目指したのに雨…',badWeatherHook:'藤枝の文学・歴史や朝ラーメンを楽しもう。'},
 kakegawa:{outdoorId:'kakegawa-castle',fallbackIds:['kakegawa-birds','kakegawa-tea'],localHostIdea:'お茶好きや城下町に詳しい人と、掛川の文化を短時間で巡る。',outdoorStory:'掛川城を晴れた空の下で撮影するはずが雨…',badWeatherHook:'花鳥園や茶の文化へ予定を切り替えよう。'},
-iwata:{outdoorId:'iwata-shishigahana',fallbackIds:['iwata-fragrance'],localHostIdea:'香りと東海道・地元文化に詳しい人と、磐田の別の顔を知る。',outdoorStory:'獅子ヶ鼻の森を歩こうとしたが雨で危険…',badWeatherHook:'香りの博物館で五感を使った体験へ。'}
+iwata:{outdoorId:'iwata-shishigahana',fallbackIds:['iwata-fragrance'],localHostIdea:'香りと東海道・地元文化に詳しい人と、磐田の別の顔を知る。',outdoorStory:'獅子ヶ鼻の森を歩こうとしたが雨で危険…',badWeatherHook:'香りの博物館で五感を使った体験へ。'},
+gifu:{outdoorId:'gifu-kinkazan',fallbackIds:["gifu-museum","gifu-ukai"],localHostIdea:'金華山の眺望が雲で隠れても、信長の城下町の歴史や長良川の鵜飼文化を地元の人から学ぶ。',outdoorStory:'岐阜城跡と金華山の眺望を期待したが悪天候、しかも城天守閣は改修休館中…',badWeatherHook:'岐阜市歴史博物館や長良川うかいミュージアムで戦国と川の文化を楽しむ。'},
+hashima:{outdoorId:'hashima-takehana',fallbackIds:["hashima-museum"],localHostIdea:'竹鼻の商店街・藤と祭りの歴史、繊維の街の暮らしを地元の人と歩きながら聞く。',outdoorStory:'竹鼻の藤を見に来たけれど雨、季節も合わないかも…',badWeatherHook:'歴史民俗資料館と映画資料館で羽島の暮らしを知る。'},
+ogaki:{outdoorId:'ogaki-suimon',fallbackIds:["ogaki-basho"],localHostIdea:'水門川沿いの道や老舗の味、芭蕉の足跡を地元の文学好きと短時間でたどる。',outdoorStory:'水門川沿いを散策するはずが雨と増水で難しい…',badWeatherHook:'奥の細道むすびの地記念館で旅人・芭蕉の世界へ。'},
+toyohashi:{outdoorId:'toyohashi-nonhoi',fallbackIds:["toyohashi-futagawa","toyohashi-nature-museum"],localHostIdea:'二川宿・路面電車・地元の食など、豊橋の暮らしに詳しい人と巡る。',outdoorStory:'のんほいパークの屋外を満喫するつもりが雨…',badWeatherHook:'二川宿の江戸文化や自然史博物館で屋内の発見へ。'},
+anjo:{outdoorId:'anjo-denpark',fallbackIds:["anjo-history"],localHostIdea:'農業・三河の生活文化と地域の歴史を知る人と楽しむ。',outdoorStory:'デンパークの花や庭園を楽しみに来たが天気が悪い…',badWeatherHook:'安城市歴史博物館で三河の歴史と暮らしへ。'},
+maibara:{outdoorId:'maibara-ibuki',fallbackIds:["maibara-history"],localHostIdea:'伊吹山の自然、旧中山道や宿場の暮らしを地域ガイドと語らいながら巡る。',outdoorStory:'伊吹山の景色を見に来たけれど雲と雨、入山できない…',badWeatherHook:'柏原宿歴史館で中山道の旅人の物語へ。'}
 };
 export function leadAttraction(areaId,spots,weather='sunny'){
  const p=regionJourneys[areaId];if(!p)return spots[0]||null;

@@ -13,10 +13,17 @@ export const areas=[
 {id:'makinohara',name:'牧之原市',en:'Makinohara City',ko:'마키노하라시',zhCN:'牧之原市',zhTW:'牧之原市',icon:'🏖️',slogan:'波と海岸のまち、雨ならお茶の奥へ。',hook:'静波海岸・相良海岸・茶畑',hero:'🏖️ 🍵 🌊',keywords:["photo","nature","food"],featured:'海に入れない日も、お茶を楽しむ。'},
 {id:'fujieda',name:'藤枝市',en:'Fujieda City',ko:'후지에다시',zhCN:'藤枝市',zhTW:'藤枝市',icon:'🌸',slogan:'池と花の景色、雨なら文学とまちの味。',hook:'蓮華寺池公園・朝ラーメン・文学館',hero:'🌸 🍜 📚',keywords:["nature","food","history"],featured:'花が見えない日も、藤枝を深く。'},
 {id:'kakegawa',name:'掛川市',en:'Kakegawa City',ko:'가케가와시',zhCN:'挂川市',zhTW:'掛川市',icon:'🏯',slogan:'城と茶畑、雨なら花鳥と工芸へ。',hook:'掛川城・花鳥園・お茶・城下町',hero:'🏯 🦜 🍵',keywords:["history","nature","food"],featured:'天守が雨でも、驚きは続く。'},
-{id:'iwata',name:'磐田市',en:'Iwata City',ko:'이와타시',zhCN:'磐田市',zhTW:'磐田市',icon:'🌲',slogan:'森の冒険、雨なら香りと地域文化。',hook:'獅子ヶ鼻・香りの博物館・見付',hero:'🌲 🌺 🏺',keywords:["mountain","nature","history"],featured:'森が歩けない日にも、新しい発見。'}
+{id:'iwata',name:'磐田市',en:'Iwata City',ko:'이와타시',zhCN:'磐田市',zhTW:'磐田市',icon:'🌲',slogan:'森の冒険、雨なら香りと地域文化。',hook:'獅子ヶ鼻・香りの博物館・見付',hero:'🌲 🌺 🏺',keywords:["mountain","nature","history"],featured:'森が歩けない日にも、新しい発見。'},
+{"id":"gifu","name":"岐阜市","en":"Gifu City","ko":"기후시","zhCN":"岐阜市","zhTW":"岐阜市","icon":"🏯","slogan":"金華山の景色が見えなくても、戦国の街に出会える。","hook":"金華山・長良川・戦国文化・鮎","hero":"🏯 ⛰️ 🐟","keywords":["history","nature","food"],"featured":"通過せず、岐阜に寄ってみよう。","prefecture":"岐阜県","transportNote":"岐阜市に東海道新幹線駅はありません。岐阜羽島駅や名古屋駅等から在来線・バス等でアクセス。乗換・所要時間は確認が必要。"},
+{"id":"hashima","name":"羽島市","en":"Hashima City","ko":"하시마시","zhCN":"羽岛市","zhTW":"羽島市","icon":"🌸","slogan":"新幹線を降りた先に、藤と祭りの町がある。","hook":"竹鼻別院・藤・山車・繊維文化","hero":"🌸 🏮 🧵","keywords":["history","photo","food"],"featured":"岐阜羽島駅を通過点で終わらせない。","prefecture":"岐阜県","transportNote":"東海道新幹線の岐阜羽島駅が市内にあります。竹鼻地区などは駅からの二次交通を確認。"},
+{"id":"ogaki","name":"大垣市","en":"Ogaki City","ko":"오가키시","zhCN":"大垣市","zhTW":"大垣市","icon":"💧","slogan":"水の都と芭蕉の旅路。雨の日も物語は続く。","hook":"水門川・奥の細道・湧水・まち歩き","hero":"💧 🛶 📜","keywords":["history","nature","food"],"featured":"列車を降りて、水のある町へ。","prefecture":"岐阜県","transportNote":"大垣市内に新幹線駅はありません。岐阜羽島駅や名古屋駅・米原駅から乗換等が必要。"},
+{"id":"toyohashi","name":"豊橋市","en":"Toyohashi City","ko":"도요하시시","zhCN":"丰桥市","zhTW":"豐橋市","icon":"🦓","slogan":"動物園も旧東海道も、天候に合わせて楽しもう。","hook":"のんほいパーク・二川宿・路面電車","hero":"🦓 🌿 🚋","keywords":["nature","history","food"],"featured":"豊橋を乗換駅だけで終わらせない。","prefecture":"愛知県","transportNote":"東海道新幹線・豊橋駅があります。のんほいパークや二川宿へは在来線・二次交通を確認。"},
+{"id":"anjo","name":"安城市","en":"Anjo City","ko":"안조시","zhCN":"安城市","zhTW":"安城市","icon":"🌼","slogan":"庭園の花が雨でも、三河の歴史を楽しめる。","hook":"デンパーク・安城歴史博物館・三河文化","hero":"🌼 🏺 🌳","keywords":["nature","history","photo"],"featured":"三河安城は、ただの通過駅じゃない。","prefecture":"愛知県","transportNote":"東海道新幹線・三河安城駅があります。各施設へは在来線・バス・タクシー等の利用を確認。"},
+{"id":"maibara","name":"米原市","en":"Maibara City","ko":"마이바라시","zhCN":"米原市","zhTW":"米原市","icon":"⛰️","slogan":"山の景色が隠れたら、水の宿場と歴史を訪ねよう。","hook":"伊吹山・醒井の清流・宿場町","hero":"⛰️ 💧 📜","keywords":["nature","history","photo"],"featured":"米原で、乗り継ぎの先の旅へ。","prefecture":"滋賀県","transportNote":"東海道新幹線・米原駅があります。伊吹山・醒井の観光地点へは在来線・路線交通を確認。"}
 ];
+const prefectureFor=id=>areas.find(a=>a.id===id)?.prefecture||'静岡県';
 const entry=(area,id,title,emoji,category,tags,indoor,minutes,description,mapQuery,source,note)=>({
- id:area+'-'+id,area,title,emoji,art:category==='food'?'food':category==='history'?'street':category==='nature'?'scent':'port',
+ id:area+'-'+id,area,prefecture:prefectureFor(area),title,emoji,art:category==='food'?'food':category==='history'?'street':category==='nature'?'scent':'port',
  category,tags,indoor,familyFriendly:true,durationMinutes:minutes,description,mapQuery,source,
  accessNote:note,verified:false,bookingStatus:'not_connected'
 });
@@ -60,11 +67,30 @@ entry('kakegawa','birds','掛川花鳥園','🦜','nature',["nature","indoor"],t
 entry('kakegawa','tea','掛川茶の飲み比べ','🍵','food',["food","indoor"],true,55,'地元のお茶を楽しむ屋内体験を探す。','掛川茶 カフェ 静岡県掛川市','https://www.city.kakegawa.shizuoka.jp/','店・体験の実施有無と予約を確認'),
 entry('iwata','shishigahana','獅子ヶ鼻公園','🌲','mountain',["mountain","nature","photo"],false,80,'岩場と森の自然散策。','獅子ヶ鼻公園 静岡県磐田市','https://www.city.iwata.shizuoka.jp/','滑落・増水・悪天候時は入山しない'),
 entry('iwata','fragrance','磐田市香りの博物館','🌺','history',["history","art","indoor"],true,60,'香りと文化を体験する屋内展示。','磐田市香りの博物館 静岡県磐田市','https://www.iwata-kaori.jp/','休館日・体験実施・料金確認'),
-entry('iwata','heritage','見付宿・街の歴史','📜','history',["history","photo"],false,55,'東海道沿いの街並みと文化を訪ねる。','見付宿 静岡県磐田市','https://www.city.iwata.shizuoka.jp/','私有地・道路での撮影に注意')
+entry('iwata','heritage','見付宿・街の歴史','📜','history',["history","photo"],false,55,'東海道沿いの街並みと文化を訪ねる。','見付宿 静岡県磐田市','https://www.city.iwata.shizuoka.jp/','私有地・道路での撮影に注意'),
+entry('gifu','kinkazan','金華山ロープウェー・岐阜城跡周辺','⛰️','mountain',["mountain","history","photo"],false,75,'長良川と街の景色を山上から眺める。岐阜城天守閣は改修休館中。','金華山 岐阜城 岐阜県岐阜市','https://www.city.gifu.lg.jp/kankoubunka/kankou/1013051/1005097/1005098.html','岐阜城天守閣は2027年10月末まで改修休館予定。ロープウェー点検・運休、山頂の歩道と天候を確認。'),
+entry('gifu','museum','岐阜市歴史博物館','🏛️','history',["history","art","indoor"],true,65,'岐阜の戦国史や城下町の文化を屋内展示で体感。','岐阜市歴史博物館 岐阜県岐阜市','https://www.city.gifu.lg.jp/kankoubunka/1036969/1037018/1041498.html','2026年11月3日にリニューアルオープン。休館日・特別展の実施状況は最新の公式案内を確認。'),
+entry('gifu','ukai','長良川うかいミュージアム','🐟','history',["history","food","indoor"],true,55,'長良川の鵜飼と地域の暮らしを屋内で知る。','長良川うかいミュージアム 岐阜県岐阜市','https://www.ukaimuseum.jp/','鵜飼の実演・運航とは異なる常設展示。開館時間・休館日・料金を確認。'),
+entry('hashima','takehana','竹鼻別院・フジの花','🌸','photo',["photo","history","nature"],false,60,'春に見頃を迎える藤と歴史ある寺町の風景。','竹鼻別院 岐阜県羽島市','https://www.city.hashima.lg.jp/','花の見頃は季節による。行事・参拝・撮影ルールを確認。'),
+entry('hashima','museum','羽島市歴史民俗資料館・映画資料館','🎞️','history',["history","art","indoor"],true,60,'地域の歴史と映画の文化を屋内で知る。','羽島市歴史民俗資料館 岐阜県羽島市','https://www.city.hashima.lg.jp/','開館日・休館日・展示内容を公式ページで確認。'),
+entry('hashima','town','竹鼻のまち・商店街歩き','🏮','history',["history","food","photo"],false,55,'寺町と昔ながらの商店街を地元の人と歩く。','竹鼻商店街 岐阜県羽島市','https://www.city.hashima.lg.jp/','個人商店の営業日・撮影・住民の生活に配慮。'),
+entry('ogaki','suimon','水門川・水の都散策','💧','nature',["nature","photo","history"],false,60,'城下町の水路と川辺の景観を歩く。','水門川 岐阜県大垣市','https://www.city.ogaki.lg.jp/','舟下りは季節・運航が限られる。雨天や増水時は水辺に立ち入らない。'),
+entry('ogaki','basho','奥の細道むすびの地記念館','📜','history',["history","art","indoor"],true,60,'松尾芭蕉の旅の終着点と地域文化を屋内で知る。','奥の細道むすびの地記念館 岐阜県大垣市','https://www.kankou-gifu.jp/spot/detail_3500.html','展示・利用時間・休館日・料金を確認。'),
+entry('ogaki','castle','大垣城周辺と城下町','🏯','history',["history","photo"],false,55,'城と川のある街の歴史を散策。','大垣城 岐阜県大垣市','https://www.city.ogaki.lg.jp/','城内の展示利用は別途確認。'),
+entry('toyohashi','nonhoi','のんほいパーク・動植物園','🦁','nature',["nature","photo"],false,85,'動物と植物、広い園内の屋外施設を楽しむ。','のんほいパーク 愛知県豊橋市','https://www.city.toyohashi.lg.jp/12023.htm','自然史博物館は別の屋内候補。雨天・荒天時の屋外展示・遊園地の運営状況を確認。'),
+entry('toyohashi','futagawa','二川宿本陣資料館','🏠','history',["history","art","indoor"],true,65,'江戸時代の宿場町と旅籠の暮らしを屋内で学ぶ。','二川宿本陣資料館 愛知県豊橋市','https://www.city.toyohashi.lg.jp/12023.htm','歴史建物の見学範囲・開館日を確認。'),
+entry('toyohashi','nature-museum','豊橋市自然史博物館','🦖','history',["history","nature","indoor"],true,65,'恐竜や生き物の進化を学べる屋内展示。','豊橋市自然史博物館 愛知県豊橋市','https://www.city.toyohashi.lg.jp/12023.htm','のんほいパーク内。入園料・開館状況・展示内容を確認。'),
+entry('anjo','denpark','安城産業文化公園デンパーク','🌼','nature',["nature","photo"],false,75,'花や庭園の風景を満喫する。','デンパーク 愛知県安城市','https://www.denpark.jp/','園内に屋内施設もあるがメインの花・庭園は天候の影響を受ける。'),
+entry('anjo','history','安城市歴史博物館','🏺','history',["history","art","indoor"],true,65,'三河の土地と人々の歴史を屋内展示で学ぶ。','安城市歴史博物館 愛知県安城市','https://www.ansyobunka.jp/','開館日・企画展・利用条件を確認。'),
+entry('anjo','castle','安祥城址公園周辺','🏯','history',["history","photo"],false,50,'安祥城跡と地域の歴史を歩く。','安祥城址公園 愛知県安城市','https://www.city.anjo.aichi.jp/','公園・遺構の公開状況と案内表示を確認。'),
+entry('maibara','ibuki','伊吹山・山麓の景色','⛰️','mountain',["mountain","nature","photo"],false,85,'山の風景と植生を楽しむ。','伊吹山 滋賀県米原市','https://www.mlit.go.jp/tochimizushigen/mizsei/mizusato/shichoson/kinki/maibara.htm','登山道・山頂への交通・立入制限・道路通行状況を必ず確認。悪天候時の登山は案内しない。'),
+entry('maibara','history','柏原宿歴史館','🏛️','history',["history","art","indoor"],true,55,'旧中山道の宿場の歴史を屋内で知る。','柏原宿歴史館 滋賀県米原市','https://www.mlit.go.jp/tochimizushigen/mizsei/mizusato/shichoson/kinki/maibara.htm','開館日・展示内容を公式窓口で事前確認。'),
+entry('maibara','samegai','醒井宿・地蔵川','💧','nature',["nature","photo","history"],false,65,'清流の流れる宿場町で季節の水草を観察する。','醒井宿 地蔵川 滋賀県米原市','https://www.mlit.go.jp/tochimizushigen/mizsei/mizusato/shichoson/kinki/maibara.htm','梅花藻は季節限定。増水・降雨時は水辺に近づかない。')
 ];
 export const areaById=id=>areas.find(a=>a.id===id)||areas[0];
+export const prefectureGroups=()=>[...new Set(areas.map(a=>a.prefecture||'静岡県'))].map(prefecture=>({prefecture,items:areas.filter(a=>(a.prefecture||'静岡県')===prefecture)}));
 export function resolveArea(id){return areas.some(a=>a.id===id)?id:'fuji'}
 export function getAreaSpots(id,fujiSpots=[]){const region=resolveArea(id);return region==='fuji'?[...fujiSpots]:regionSpots.filter(s=>s.area===region)}
 export const areaLabel=(area,locale)=>({ja:area.name,en:area.en,ko:area.ko,'zh-CN':area.zhCN,'zh-TW':area.zhTW}[locale]||area.en);
-export const areaSearch=(area,keyword)=>[keyword,area.name,'静岡県'].filter(Boolean).join(' ');
+export const areaSearch=(area,keyword)=>[keyword,area.name,area.prefecture||'静岡県'].filter(Boolean).join(' ');
 export function areaLink(areaId,locale='ja'){const p=new URLSearchParams({area:resolveArea(areaId),lang:locale});return '?'+p.toString()}
