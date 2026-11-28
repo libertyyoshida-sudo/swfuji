@@ -18,7 +18,14 @@ hashima:{outdoorId:'hashima-takehana',fallbackIds:["hashima-museum"],localHostId
 ogaki:{outdoorId:'ogaki-suimon',fallbackIds:["ogaki-basho"],localHostIdea:'水門川沿いの道や老舗の味、芭蕉の足跡を地元の文学好きと短時間でたどる。',outdoorStory:'水門川沿いを散策するはずが雨と増水で難しい…',badWeatherHook:'奥の細道むすびの地記念館で旅人・芭蕉の世界へ。'},
 toyohashi:{outdoorId:'toyohashi-nonhoi',fallbackIds:["toyohashi-futagawa","toyohashi-nature-museum"],localHostIdea:'二川宿・路面電車・地元の食など、豊橋の暮らしに詳しい人と巡る。',outdoorStory:'のんほいパークの屋外を満喫するつもりが雨…',badWeatherHook:'二川宿の江戸文化や自然史博物館で屋内の発見へ。'},
 anjo:{outdoorId:'anjo-denpark',fallbackIds:["anjo-history"],localHostIdea:'農業・三河の生活文化と地域の歴史を知る人と楽しむ。',outdoorStory:'デンパークの花や庭園を楽しみに来たが天気が悪い…',badWeatherHook:'安城市歴史博物館で三河の歴史と暮らしへ。'},
-maibara:{outdoorId:'maibara-ibuki',fallbackIds:["maibara-history"],localHostIdea:'伊吹山の自然、旧中山道や宿場の暮らしを地域ガイドと語らいながら巡る。',outdoorStory:'伊吹山の景色を見に来たけれど雲と雨、入山できない…',badWeatherHook:'柏原宿歴史館で中山道の旅人の物語へ。'}
+maibara:{outdoorId:'maibara-ibuki',fallbackIds:["maibara-history"],localHostIdea:'伊吹山の自然、旧中山道や宿場の暮らしを地域ガイドと語らいながら巡る。',outdoorStory:'伊吹山の景色を見に来たけれど雲と雨、入山できない…',badWeatherHook:'柏原宿歴史館で中山道の旅人の物語へ。'},
+fukuroi:{outdoorId:'fukuroi-yuri',fallbackIds:["fukuroi-tea-museum"],localHostIdea:'花が咲く時期と雨を見極め、茶文化や遠州三山の由来を地元の人から教わる。',outdoorStory:'可睡ゆりの園を楽しみに来たけれど、雨か開園期間外だった…',badWeatherHook:'週末なら茶文化資料館などでお茶の物語を知る。開館は要確認。'},
+kosai:{outdoorId:'kosai-arai-beach',fallbackIds:["kosai-sekisho","kosai-craft"],localHostIdea:'湖と海の暮らし、東海道の関所、浜名湖の食を地元の人と巡る。',outdoorStory:'新居弁天の海を楽しみに来たが雨と風で難しい…',badWeatherHook:'新居関所史料館、海湖館の屋内クラフトを検討。'},
+omaezaki:{outdoorId:'omaezaki-lighthouse',fallbackIds:["omaezaki-power","omaezaki-fish"],localHostIdea:'漁港の暮らしや魚介を地元の人と楽しみ、岬の物語を知る。',outdoorStory:'御前埼灯台の景色を楽しみに来たけれど強風と雨…',badWeatherHook:'浜岡原子力館や魚市場で海の暮らしを体験。'},
+kikugawa:{outdoorId:'kikugawa-terrace',fallbackIds:["kikugawa-kuroda"],localHostIdea:'茶づくりと代官屋敷の歴史を、地元の人から聞いて短時間で巡る。',outdoorStory:'茶畑と棚田を見たいが雨で農道に入りにくい…',badWeatherHook:'代官屋敷の資料展示など文化を知る。営業は要確認。'},
+mori:{outdoorId:'mori-oguni',fallbackIds:["mori-history"],localHostIdea:'小國神社の季節や遠州の古い町並みを地元の人に案内してもらう。',outdoorStory:'小國神社の参道散策を楽しみにしていたが大雨…',badWeatherHook:'歴史資料館などの屋内展示を探し、地域の物語を聞く。'},
+yoshida:{outdoorId:'yoshida-koyama',fallbackIds:["yoshida-exhibit"],localHostIdea:'戦国の城跡やうなぎなど、地元の歴史と食を住民から教わる。',outdoorStory:'小山城の展望台からの景色が見えない…',badWeatherHook:'同施設の歴史展示室などを楽しむ。開館は要確認。'},
+kawanehon:{outdoorId:'kawanehon-lake',fallbackIds:["kawanehon-music","kawanehon-tea"],localHostIdea:'奥大井の鉄道・茶・山の暮らしを地元の人と語りながら体験する。',outdoorStory:'湖上駅の景観を楽しむ予定が雨や交通条件で難しい…',badWeatherHook:'音戯の郷・茶茗舘の体験候補へ切り替える。'}
 };
 export function leadAttraction(areaId,spots,weather='sunny'){
  const p=regionJourneys[areaId];if(!p)return spots[0]||null;
