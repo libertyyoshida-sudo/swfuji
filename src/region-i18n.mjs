@@ -1,6 +1,27 @@
 // MVP multilingual editorial labels. Data IDs/map coordinates remain language-neutral.
 // Full native review of historical explanations is required before commercial launch.
 export const regionTranslations={
+'fukuroi-yuri':[["Kasui Lily Garden","가스이 백합 정원","可睡百合园","可睡百合園"],["Seasonal lily garden; check opening dates.","개원 기간을 확인해야 하는 계절 백합 정원.","季节性百合花园，请确认开放时间。","季節性百合花園，請確認開放時間。"]],
+'fukuroi-tea-museum':[["Fukuroi Tea Culture Museum","후쿠로이 차 문화자료관","袋井茶文化资料馆","袋井茶文化資料館"],["Discover tea cultures and utensils indoors.","실내에서 차 문화와 다구를 알아보세요.","在室内了解茶文化与茶具。","在室內了解茶文化與茶具。"]],
+'fukuroi-temple':[["Hattasan Temple","홋타산 절","法多山尊永寺","法多山尊永寺"],["Walk around a historic temple and taste local sweets.","옛 사찰과 지역 명물 경단을 즐겨보세요.","参访古刹并品尝当地团子。","參訪古剎並品嚐在地糰子。"]],
+'kosai-arai-beach':[["Arai Benten Beach","아라이 벤텐 해변","新居弁天海滩","新居弁天海灘"],["See where Lake Hamana meets the Pacific Ocean.","하마나호와 태평양이 만나는 바다.","欣赏滨名湖与太平洋的交汇处。","欣賞濱名湖與太平洋的交會處。"]],
+'kosai-sekisho':[["Arai Checkpoint Museum","아라이 세키쇼 자료관","新居关所史料馆","新居關所史料館"],["Learn how travelers passed an Edo-era checkpoint.","에도 시대 여행자가 통과한 관소의 역사를 알아보세요.","了解江户时代的旅行关卡。","了解江戶時代的旅行關卡。"]],
+'kosai-craft':[["Kaikokan Shell Craft","가이코칸 조개 공예","海湖馆贝壳工艺","海湖館貝殼工藝"],["Try a shell craft activity when offered.","운영 시 조개 공예 체험을 즐겨보세요.","开放时可体验贝壳手作。","開放時可體驗貝殼手作。"]],
+'omaezaki-lighthouse':[["Omaezaki Lighthouse","오마에자키 등대","御前埼灯塔","御前埼燈塔"],["Enjoy cape views when winds and weather are safe.","날씨가 안전할 때 곶의 경치를 즐겨보세요.","天气安全时欣赏海岬风景。","天氣安全時欣賞海岬風景。"]],
+'omaezaki-power':[["Hamaoka Nuclear Exhibition Center","하마오카 원자력관","滨冈原子力馆","濱岡原子力館"],["Indoor exhibits on electricity and energy.","전기와 에너지를 알아보는 실내 전시.","探索电力与能源的室内展览。","探索電力與能源的室內展覽。"]],
+'omaezaki-fish':[["Omaezaki Fish Market","오마에자키 해산물 시장","御前崎海鲜市场","御前崎海鮮市場"],["Explore local seafood in a covered market.","실내 시장에서 현지 해산물을 만나보세요.","在室内市场探索当地海鲜。","在室內市場探索在地海鮮。"]],
+'kikugawa-terrace':[["Kamikurasawa Terraced Rice Fields","가미쿠라사와 다랭이논","上仓泽梯田","上倉澤梯田"],["See rural terraces in the tea-growing area.","차 산지의 계단식 논 풍경을 감상하세요.","欣赏茶乡的乡村梯田景观。","欣賞茶鄉的鄉村梯田景觀。"]],
+'kikugawa-kuroda':[["Kuroda Family Historic Residence Museum","구로다가 대관 저택 자료관","黑田家代官宅资料馆","黑田家代官宅資料館"],["Learn about local history and the old administrator's house.","옛 대관 저택에서 지역 역사를 알아보세요.","了解旧代官宅与地方历史。","了解舊代官宅與地方歷史。"]],
+'kikugawa-castle':[["Yokoji Castle Ruins","요코지성터","横地城遗址","橫地城遺址"],["Explore medieval castle remains on a hill.","언덕의 중세 성터를 탐방하세요.","探索丘陵上的中世纪城址。","探索丘陵上的中世紀城址。"]],
+'mori-oguni':[["Oguni Shrine","오구니 신사","小国神社","小國神社"],["Seasonal flowers and autumn leaves along a shrine approach.","계절 꽃과 단풍이 아름다운 신사 참배길.","神社参道的四季花叶。","神社參道的四季花葉。"]],
+'mori-history':[["Mori Town History Museum","모리마치 역사민속자료관","森町历史民俗资料馆","森町歷史民俗資料館"],["Discover local history indoors if open.","개관 시 실내에서 지역 역사를 알아보세요.","开放时可参观地方历史展览。","開放時可參觀地方歷史展覽。"]],
+'mori-town':[["Mori Old Road and Townscape","모리 옛길과 거리","森町老街漫步","森町老街漫步"],["Walk streets shaped by local shops and history.","옛 상점과 지역 역사가 남은 거리를 걸어보세요.","漫步保留历史风貌的地方街道。","漫步保留歷史風貌的在地街道。"]],
+'yoshida-koyama':[["Koyama Castle Viewpoint","고야마성 전망대","小山城观景台","小山城觀景台"],["Look over the town and Suruga Bay from a castle-style tower.","성 모양 전망대에서 마을과 스루가만을 봅니다.","从城堡式展望台眺望小镇与骏河湾。","從城堡式展望台眺望小鎮與駿河灣。"]],
+'yoshida-exhibit':[["Koyama Castle History Exhibits","고야마성 역사 전시","小山城历史展厅","小山城歷史展廳"],["Indoor local history and armor displays.","실내에서 지역 역사와 갑옷을 살펴보세요.","室内了解地方历史与甲胄。","室內了解地方歷史與甲冑。"]],
+'yoshida-park':[["Yoshida Park","요시다 공원","吉田公园","吉田公園"],["Enjoy seasonal flowers in a public park.","공원의 계절 꽃을 즐겨보세요.","欣赏公园里的时令花卉。","欣賞公園裡的時令花卉。"]],
+'kawanehon-lake':[["Okuoi Kojo Station View","오쿠오이 호상역 전망","奥大井湖上站","奧大井湖上站"],["A railway stop surrounded by mountains and a reservoir.","산과 호수에 둘러싸인 철도역.","探索被群山与湖水环绕的车站。","探索被群山與湖水環繞的車站。"]],
+'kawanehon-music':[["Okuoi Otogi no Sato Sound Museum","오쿠오이 오토기노사토","奥大井音之乡","奧大井音之鄉"],["Indoor interactive exhibits about sound.","소리를 체험하는 실내 전시.","体验以声音为主题的室内展览。","體驗以聲音為主題的室內展覽。"]],
+'kawanehon-tea':[["Fore Nakakawane Tea Museum","포레 나카카와네 차 체험관","中川根茶茗馆","中川根茶茗館"],["Discover local Kawane tea culture indoors.","실내에서 가와네 차 문화를 만나요.","在室内了解川根茶文化。","在室內了解川根茶文化。"]],
 'gifu-kinkazan':[["Mt. Kinka & Gifu Castle View","긴카산·기후성 전망","金华山与岐阜城眺望","金華山與岐阜城眺望"],["See the city from the mountain; Gifu Castle keep is closed for renovations.","산 위에서 도시를 내려다봅니다. 기후성 천수각은 보수 휴관 중입니다.","从山顶眺望城市。岐阜城天守阁正在整修休馆。","從山頂眺望城市。岐阜城天守閣正在整修休館。"]],
 'gifu-museum':[["Gifu City Museum of History","기후시 역사박물관","岐阜市历史博物馆","岐阜市歷史博物館"],["Explore the city’s Sengoku-era history indoors.","실내에서 전국시대 기후 역사를 알아보세요.","在室内了解岐阜的战国历史。","在室內了解岐阜的戰國歷史。"]],
 'gifu-ukai':[["Nagaragawa Cormorant Fishing Museum","나가라가와 우카이 박물관","长良川鸬鹚捕鱼博物馆","長良川鸕鶿捕魚博物館"],["Learn about the Nagaragawa River and cormorant fishing culture.","나가라강의 전통 가마우지 낚시를 알아보세요.","了解长良川的传统鸬鹚捕鱼文化。","了解長良川的傳統鸕鶿捕魚文化。"]],
@@ -67,6 +88,13 @@ export function localizeRegionSpot(spot,locale){
  return {...spot,title:info[0][i],description:info[1][i]};
 }
 const areaCopyMap={
+fukuroi:{en:["Seasonal flowers and local tea beyond temple paths.","Outdoor views · rainy day discoveries"],ko:["계절 꽃과 지역의 차 문화를 만나보세요.","야외 풍경 · 비 오는 날의 발견"],'zh-CN':["探索时令花卉与当地茶文化。","户外景色与雨天体验"],'zh-TW':["探索時令花卉與在地茶文化。","戶外景色與雨天體驗"]},
+kosai:{en:["Lake views, historic checkpoints and local food.","Outdoor views · rainy day discoveries"],ko:["호수 풍경과 옛 관문, 지역 음식을 만나보세요.","야외 풍경 · 비 오는 날의 발견"],'zh-CN':["湖景、古关所与当地美食。","户外景色与雨天体验"],'zh-TW':["湖景、古關所與在地美食。","戶外景色與雨天體驗"]},
+omaezaki:{en:["A seaside cape with local seafood stories.","Outdoor views · rainy day discoveries"],ko:["바닷가 곶과 해산물 이야기.","야외 풍경 · 비 오는 날의 발견"],'zh-CN':["海岬风景与海鲜故事。","户外景色与雨天体验"],'zh-TW':["海岬風景與海鮮故事。","戶外景色與雨天體驗"]},
+kikugawa:{en:["Tea-growing landscapes and rural heritage.","Outdoor views · rainy day discoveries"],ko:["차 산지의 풍경과 농촌 문화.","야외 풍경 · 비 오는 날의 발견"],'zh-CN':["茶乡景色与乡村历史。","户外景色与雨天体验"],'zh-TW':["茶鄉景色與鄉村歷史。","戶外景色與雨天體驗"]},
+mori:{en:["Forest shrines, old roads and local history.","Outdoor views · rainy day discoveries"],ko:["숲속 신사와 옛길, 지역 역사.","야외 풍경 · 비 오는 날의 발견"],'zh-CN':["森林神社、古道与地方历史。","户外景色与雨天体验"],'zh-TW':["森林神社、古道與地方歷史。","戶外景色與雨天體驗"]},
+yoshida:{en:["A small town with castle tales and flowers.","Outdoor views · rainy day discoveries"],ko:["작은 마을의 성 이야기와 꽃.","야외 풍경 · 비 오는 날의 발견"],'zh-CN':["小镇里的城堡故事与花卉。","户外景色与雨天体验"],'zh-TW':["小鎮裡的城堡故事與花卉。","戶外景色與雨天體驗"]},
+kawanehon:{en:["Mountain railway views and hands-on tea culture.","Outdoor views · rainy day discoveries"],ko:["산악 철도 풍경과 차 문화 체험.","야외 풍경 · 비 오는 날의 발견"],'zh-CN':["山间铁路风景与茶文化体验。","户外景色与雨天体验"],'zh-TW':["山間鐵路風景與茶文化體驗。","戶外景色與雨天體驗"]},
 gifu:{en:["Discover castle-town stories beyond the mountain view.","Local stories · indoor alternatives"],ko:["산의 전망 너머 성곽 도시의 역사를 만나보세요.","지역 이야기 · 실내 대안"],'zh-CN':["山景之外，探访战国城下町故事。","当地故事与室内体验"],'zh-TW':["山景之外，探訪戰國城下町故事。","在地故事與室內體驗"]},
 hashima:{en:["Stop for wisteria, festivals and a local town.","Local stories · indoor alternatives"],ko:["등나무와 축제의 도시에서 잠시 쉬어가세요.","지역 이야기 · 실내 대안"],'zh-CN':["为紫藤、祭典与当地生活停留。","当地故事与室内体验"],'zh-TW':["為紫藤、祭典與在地生活停留。","在地故事與室內體驗"]},
 ogaki:{en:["A watery old town with a traveler’s story.","Local stories · indoor alternatives"],ko:["물길과 여행자의 이야기가 있는 옛 도시.","지역 이야기 · 실내 대안"],'zh-CN':["水乡古城与旅人的故事。","当地故事与室内体验"],'zh-TW':["水鄉古城與旅人的故事。","在地故事與室內體驗"]},
