@@ -41,3 +41,9 @@ ShareProvider：コピーとInstagramリンクのみ。投稿の自動化や投�
 375pxからPCまで対応。主要画面のボタンが動く。ルール関数をNode標準テストで検証。実決済と実予約の接続は範囲外。
 ## 表示の多言語化 v0.2
 `src/i18n.mjs` に言語選択・翻訳表示・SNS文面を実装。5ロケール、表示レイヤーのみを翻訳し、IDや予約計算ロジックは不変とする。言語選択はlocalStorageに保存。追加仕様は [i18n.md](i18n.md) を参照。
+
+## Deep tourism / Maps / Food v0.3
+- `src/deep-fuji.mjs`: 実在文化資源の解説カタログ、Google Maps URL組立、食の好み・予算（希望上限）の保持。公式情報と掲載許可は区別する。
+- `src/logic.mjs`の既存旅程選択を引き続き使う。移動時間・営業・実レストラン価格の最適化は未実装。
+- Google Mapsの検索／複数経由地リンクはURL方式でAPIキー不要。実位置情報は送らず、リンクを押した時だけ外部サイトへ遷移。
+- 細部は [deep-tourism.md](deep-tourism.md)。
