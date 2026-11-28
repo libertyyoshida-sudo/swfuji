@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {spawnSync} from 'node:child_process';
+test('inline browser module parses as JavaScript',()=>{const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');const m=html.match(/<script type="module">([\s\S]*?)<\/script>/);assert.ok(m,'inline script exists');const p=spawnSync(process.execPath,['--check','--input-type=module'],{input:m[1],encoding:'utf8'});assert.equal(p.status,0,p.stderr)});
+test('deep features are connected to UI',()=>{const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');for(const x of ['id="mealBudget"','id="cuisine"','id="travelMode"','mapsDirectionsUrl(','deepSpots','s.story'])assert.ok(html.includes(x),x)});
