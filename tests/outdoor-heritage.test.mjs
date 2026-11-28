@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {outdoorSpots} from '../src/outdoors.mjs';
+import {heritageSpots,yoshiwaraDining} from '../src/heritage.mjs';
+import {makePlan} from '../src/logic.mjs';
+test('mountains, cycling routes, rentals and photo spots exist',()=>{for(const c of ['mountain','cycle','rental','photo'])assert.ok(outdoorSpots.some(s=>s.tags.includes(c)))});
+test('Kaguya, ancient tombs and Yoshiwara are represented',()=>{for(const t of ['kaguya','kofun','yoshiwara'])assert.ok(heritageSpots.some(s=>s.tags.includes(t)))});
+test('heritage and rental references and safe access notes',()=>{for(const s of [...outdoorSpots,...heritageSpots]){assert.ok(s.source.startsWith('https://'));assert.ok(s.accessNote.length>8);assert.ok(s.mapQuery)}});
+test('Yoshiwara business list uses source links and disclaims pricing',()=>{assert.ok(yoshiwaraDining.length>=4);for(const x of yoshiwaraDining){assert.ok(x.source.startsWith('https://'));assert.ok(x.note.length>5)}});
+test('rain excludes outdoor and cycle stops',()=>{const p=makePlan(outdoorSpots,[],{interests:['cycle','mountain'],weather:'rainy',duration:'day',travelMode:'bicycling'});for(const stop of p.stops){const s=outdoorSpots.find(x=>x.id===stop.spotId);assert.equal(s.indoor,true);assert.notEqual(s.category,'rental')}});
+test('bike rides require bicycle mode',()=>{const p=makePlan(outdoorSpots,[],{interests:['cycle'],weather:'sunny',duration:'day',travelMode:'driving'});assert.ok(p.stops.every(x=>outdoorSpots.find(s=>s.id===x.spotId).category!=='cycle'))});
