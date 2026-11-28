@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {areas,regionSpots,getAreaSpots} from '../src/regions.mjs';
-import {regionJourneys,chooseWeatherCandidates,leadAttraction} from '../src/region-weather.mjs';
+import {regionJourneys,chooseWeatherCandidates,leadAttraction,weatherUi} from '../src/region-weather.mjs';
 import {readFileSync} from 'node:fs';
 test('12 municipalities have their own entries and weather-first headline',()=>{assert.equal(areas.length,12);for(const a of areas){const r=regionJourneys[a.id];assert.ok(r,a.id);assert.ok(r.outdoorId,a.id);assert.ok(r.fallbackIds.length>=1,a.id);assert.ok(r.localHostIdea.length>10,a.id)}});
 test('12 areas include original 5 and 7 newly requested',()=>{for(const id of ['fuji','fujinomiya','susono','oyama','shizuoka','mishima','shimada','yaizu','makinohara','fujieda','kakegawa','iwata'])assert.ok(areas.some(a=>a.id===id),id)});
@@ -8,3 +8,5 @@ test('each non-Fuji lead is an outdoor location and rainy alternatives are actua
 test('rain excludes outdoors and highlights weather-proof stops even with no matched interests',()=>{for(const a of areas.filter(x=>x.id!=='fuji')){const picked=chooseWeatherCandidates(a.id,getAreaSpots(a.id),'rainy');assert.ok(picked.length>=1,a.id);assert.ok(picked.every(x=>x.indoor),a.id)}});
 test('weather first: show outdoor anchor when sunny and indoor fallback when rainy',()=>{for(const a of areas.filter(x=>x.id!=='fuji')){const list=getAreaSpots(a.id);assert.equal(leadAttraction(a.id,list,'sunny').id,regionJourneys[a.id].outdoorId);assert.equal(leadAttraction(a.id,list,'rainy').indoor,true)}});
 test('home includes weather and time toggles, host link and region-specific journey',()=>{const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');for(const str of ['regionJourneys','data-region-weather','data-stay-time','?role=guides&area=','chooseWeatherCandidates('])assert.ok(html.includes(str),str)});
+
+test('weather-first prompts are localized in all five languages',()=>{for(const l of ['ja','en','ko','zh-CN','zh-TW']){const x=weatherUi(l);assert.ok(x.titleBad.length>8,l);assert.ok(x.hostIdea.includes('{area}'),l);assert.ok(x.fallback.length>0,l)}});
