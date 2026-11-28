@@ -59,3 +59,6 @@ ShareProvider：コピーとInstagramリンクのみ。投稿の自動化や投�
 - `src/inbound.mjs`: source URL / review URL / evidence level / mapQuery / 注意事項 をもつ編集用候補マスタ。
 - `index.html`: 訪日客タブ、カテゴリフィルタ、口コミへの外部リンクと根拠ラベル。
 - 本番でGoogle Places APIに移行するときはAPI利用規約・適切な帰属・秘匿キー・データ保持条件を先に確認。ライブ口コミと現在の編集メモを混同しない。
+
+## v0.6 公式カメラとGoogle Mapsリンク検索
+`src/visit-tools.mjs` がカメラ公式URLと検索プリセット、`buildFujiMapsSearch()` を保持。`index.html` の tools 画面は外部サイトへリンクアウトし、画像取得やAPIキー不要のMVPとして実装する。サイト全体の参考比較は参照先を直接取得できなかったため、2つの明示機能のみ対応。[詳細](live-cameras-maps.md)。
