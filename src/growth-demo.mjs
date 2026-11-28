@@ -50,7 +50,7 @@ export function demoCaption(merchant,platform='Instagram',language='en'){
  const jp='富士山だけじゃない富士市へ！ '+name+' で、まだ知らない日本の体験を。 🗻✨\n\n#富士市 #VisitFuji #HiddenJapan';
  const en='Discover another side of Fuji City! Try '+name+' and see the local Japan beyond Mt. Fuji. 🏭✨\n\n#FujiCity #VisitFuji #HiddenJapan';
  const ko='후지산 너머, 후지시의 특별한 체험! '+name+' 🏭✨\n\n#후지시 #일본여행';
- return (language==='ja'?jp:language==='ko'?ko:en)+(platform==='YouTube'?'\n\n[Short video: 15–30 sec story + venue introduction]':'');
+ return (language==='ja'?jp:language==='ko'?ko:language==='zh-CN'?zhCN:language==='zh-TW'?zhTW:en)+(platform==='YouTube'?'\n\n[Short video: 15–30 sec story + venue introduction]':'');
 }
 export function sampleEvent(kind,merchantId='m-factory'){
  if(!['visit','plan','click','booking','post_prepared'].includes(kind))throw Error('Invalid event kind');
