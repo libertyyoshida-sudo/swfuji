@@ -1,7 +1,7 @@
 // Weather-aware editorial first impression, not a real-time forecast or host booking feed.
 // Weather is entered by the visitor. The local-host idea is a proposed experience, NOT an available host.
 export const regionJourneys={
-fuji:{outdoorId:'port',fallbackIds:['museum','factory'],localHostIdea:'地元の人と工場・港・吉原の食や文化を巡る。雨の日はかぐや姫ミュージアムで歴史を聞く。',outdoorStory:'富士山と港・工場の景色を目指して来たのに、曇りや雨で見えない…',badWeatherHook:'富士山が隠れても、紙と港と商店街の物語へ。'},
+fuji:{outdoorId:'dreambridge',fallbackIds:['museum','factory'],localHostIdea:'地元の人と工場・港・吉原の食や文化を巡る。雨の日はかぐや姫ミュージアムで歴史を聞く。',outdoorStory:'富士山と港・工場の景色を目指して来たのに、曇りや雨で見えない…',badWeatherHook:'富士山が隠れても、紙と港と商店街の物語へ。'},
 fujinomiya:{outdoorId:'fujinomiya-shiraito',fallbackIds:['fujinomiya-heritage'],localHostIdea:'地元の富士山文化に詳しい人と、湧水・信仰・食の歴史を短時間で巡る。',outdoorStory:'白糸ノ滝や富士山の眺めを楽しみに来たけれど、雨が強い…',badWeatherHook:'世界遺産センターで富士山の文化を知る時間へ。'},
 susono:{outdoorId:'susono-goryu',fallbackIds:['susono-history'],localHostIdea:'須山口の昔の山旅と裾野の暮らしを、地域の歴史好きと語り合う。',outdoorStory:'森や五竜の滝を歩くつもりが、雨で足元が心配…',badWeatherHook:'屋内で地域史を学ぶ候補を探し、次の晴れの日に備える。'},
 oyama:{outdoorId:'oyama-chikai',fallbackIds:['oyama-fuji-speedway'],localHostIdea:'足柄峠の昔話やモータースポーツの土地柄を、地元の人と語る。',outdoorStory:'誓いの丘からの富士山が雲に隠れてしまった…',badWeatherHook:'モータースポーツなど屋内寄りの文化体験を探そう。'},
