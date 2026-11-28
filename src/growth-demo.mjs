@@ -22,9 +22,9 @@ export const sampleCohorts=[
 {country:'ドイツ',age:'30–44',source:'ブログ・紹介',interest:'culture',merchantId:'m-yoshiwara',visits:185,plans:59,clicks:23,bookings:5}
 ];
 export const successPatterns=[
-{id:'mitoyo',label:'父母ヶ浜（香川・三豊）',method:'誰でも撮りたくなる構図＋撮影条件の案内＋SNS拡散',fuji:'富士山夢の大橋だけに頼らず、工場夜景・港・雁堤で撮影構図と時間帯を案内',evidence:'2016年約5,500人→2022年約51.2万人（総入込客数。外国人だけの数字ではない）',source:'https://www.westjr.co.jp/press/article/items/250318_00_press_setouchipaletteproject_4.pdf'},
+{id:'mitoyo',label:'父母ヶ浜（香川・三豊）',method:'誰でも撮りたくなる構図＋撮影条件の案内＋SNS拡散',fuji:'富士山夢の大橋だけに頼らず、工場夜景・港・雁堤で撮影構図と時間帯を案内',evidence:'2016年約5,500人→2022年約51.2万人（総入込客数。外国人だけの数字ではない）',source:'https://www.mitoyo-kanko.com/notice2023/'},
 {id:'ine',label:'伊根の舟屋（京都・伊根）',method:'生活文化を短い映像で伝える＋海外向け発信＋地元受入',fuji:'製紙・工場・港・吉原商店街の日常を「人のストーリー」として紹介',evidence:'2019年約35万人、2023年約37万人（町全体の観光客数）',source:'https://www.jnto.go.jp/projects/regional-support/casestudy/3905.html'},
-{id:'saga',label:'祐徳稲荷・佐賀',method:'国・地域別に響く映像・物語＋ロケ地体験＋多言語受入',fuji:'韓国向け工場夜景、台湾向け文化・食などを仮説として分けてA/B検証',evidence:'佐賀県のタイ人観光客2013年370人→2019年10,290人（県全体）',source:'https://economy.clair.or.jp/topics/10920/'}
+{id:'saga',label:'祐徳稲荷・佐賀',method:'国・地域別に響く映像・物語＋ロケ地体験＋多言語受入',fuji:'韓国向け工場夜景、台湾向け文化・食などを仮説として分けてA/B検証',evidence:'佐賀県のタイ人観光客2013年370人→2019年10,290人（県全体）',source:'https://www.mofa.go.jp/mofaj/gaiko/local/pagew_000001_00852.html'}
 ];
 export const platforms=['Instagram','YouTube','Google Maps','SNS・その他','ブログ・紹介'];
 export const countries=['韓国','台湾','香港','中国','アメリカ','タイ','オーストラリア','ドイツ'];
