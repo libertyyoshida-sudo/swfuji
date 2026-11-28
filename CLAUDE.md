@@ -1,0 +1,14 @@
+# Claude Code 開発ルール
+
+まず `README.md`, `docs/requirements.md`, `docs/design.md`, `docs/implementation-plan.md`, `docs/decisions.md` を読む。
+
+- 既存機能を調査し再利用。毎フェーズ小さなPRを提出。
+- 先にGolden Test、最小実装、対象テスト、UI確認、全回帰、文書更新の順。
+- デモ予約と実予約を絶対混同しない。DEMO番号と画面表記を保持。
+- 架空施設、未確認営業、立入禁止の撮影地点、未確認在庫をAIが保証しない。
+- AI秘密鍵/決済情報をフロントエンドに置かない。
+- 撮影権/掲載許可、事業者の承認が得られるまで実データ扱いしない。
+- 未決を `docs/decisions.md` に残し、フェーズの外側に勝手に着手しない。
+
+次回の短い起動文:
+「mainから新ブランチ。CLAUDE.mdとdocsを読み、Phase 1のみ実施。既存index.html/src/testsを再利用。Golden Test→最小実装→対象テスト→ブラウザ確認→全回帰→docs→PR。実決済・実予約・LLM接続には着手しない。変更ファイル/テスト結果/未決を報告。」
