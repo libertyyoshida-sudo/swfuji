@@ -1,0 +1,41 @@
+# SW富士 基本設計 v0.1
+
+## コンセプトと画面
+仮称「ふじしTrip」。富士山依存から、工場・港・夜景・香り・食・人の観光へ。ホーム → AI風プラン条件 → 提案旅程 → スポット・体験 → 模擬予約完了 → SNS投稿文コピー。雨天でも楽しめる屋内中心案を用意。
+
+| 画面 | 主な情報 | 操作 |
+|---|---|---|
+| HOME | ブランド、テーマ、スポット | カテゴリ/プランへ |
+| BUILDER | 興味、天候、時間、同行者 | ルールベース旅程生成 |
+| PLAN | 時系列旅程、体験候補 | 詳細/予約 |
+| EXPLORE | テーマ別スポット | スポット詳細 |
+| SPOT | 見どころ、安全注意 | 予約 |
+| BOOKING | 日付、人数、合計 | デモ予約確定 |
+| CONFIRM | DEMO番号と内訳 | SNS画面へ |
+| PHOTO | 写真映えスポットと文章 | 投稿文コピー・Instagramを開く |
+
+## データ契約 (将来TypeScript化)
+```ts
+type Spot={id:string;title:string;category:string;tags:string[];indoor:boolean;description:string;durationMinutes:number;accessNote:string;photoNote:string;verified:boolean}
+type Experience={id:string;spotId:string;title:string;priceYen:number;inventoryStatus:'mock'|'available'|'closed'|'unknown'}
+type PlanRequest={interests:string[];weather:'sunny'|'cloudy'|'rainy';duration:'half'|'day';party:'solo'|'couple'|'family'|'friends'}
+type Plan={id:string;source:'rules'|'ai';stops:{spotId:string;startTime:string}[];experienceIds:string[]}
+type Booking={id:string;experienceId:string;date:string;guests:number;totalYen:number;status:'demo_confirmed'|'confirmed'|'cancelled'}
+```
+
+## 拡張境界
+PlanProvider：いまは決定的な条件別選択、将来はLLMの構造化出力とカタログID検証。
+CatalogProvider：いまは静的配列、将来は承認済CMS。
+InventoryProvider：いまは全件mock、将来は事業者APIで在庫再照会。
+BookingProvider：いまはlocalStorage、将来はサーバーで冪等性キーを受け二重予約防止。
+PaymentProvider：未実装。カード番号は自社DBへ保持せずPSPへ。
+ShareProvider：コピーとInstagramリンクのみ。投稿の自動化や投稿済みの誤認なし。
+
+## モックのロジック
+興味タグ一致を優先。雨天は屋内だけを候補にする。半日2件、日帰り最大4件。体験額×人数を計算し、日付未入力/不正人数なら確定不可。予約番号は必ずDEMO-で開始。
+
+## 本番化の制御
+撮影許可・立入権限・施設実在性・料金・在庫・営業日・地図移動時間の検証が必要。工場煙突の煙は産業景観として扱い、安全性・環境影響は保証しない。外部AIがカタログ外スポットを作れないよう、AI回答はIDのみに制限してバックエンド検証する。ログは同意とデータ最小化を前提とする。
+
+## 品質
+375pxからPCまで対応。主要画面のボタンが動く。ルール関数をNode標準テストで検証。実決済と実予約の接続は範囲外。
