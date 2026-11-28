@@ -9,18 +9,13 @@ export const inboundSpots=[
 {id:'yoshiwara-inbound',title:'吉原商店街',emoji:'🏮',category:'food',mapQuery:'吉原商店街 静岡県富士市吉原2丁目',visitorEvidence:'route',reviews:'つけナポリタン、そば、和菓子などローカルな店が点在。外国人来訪者の店舗別実績・満足度は未確認。',description:'富士市の外国人観光客向け音声マップに複数の案内地点がある街歩きエリア。',tip:'商店街の各店舗は休業日・メニュー・多言語対応が異なるため事前確認。',source:'https://www.city.fuji.shizuoka.jp/documents/16071/2-1.pdf',reviewSource:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('吉原商店街 静岡県富士市'),tags:['food','local','history','inbound']},
 {id:'fujihoncho',title:'富士本町商店街',emoji:'🛍️',category:'food',mapQuery:'富士本町商店街 静岡県富士市',visitorEvidence:'route',reviews:'JR富士駅周辺で地元の街並みや店を見つける散策候補。外国語口コミの傾向は未検証。',description:'外国人向け公式音声マップの対象エリア。地域の店舗への立ち寄りを促す拠点。',tip:'営業店と店舗ごとの外国語メニューは別途確認。',source:'https://www.city.fuji.shizuoka.jp/documents/16071/2-1.pdf',reviewSource:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('富士本町商店街 富士市'),tags:['food','local','inbound']},
 {id:'fujikawa-rakuza',title:'道の駅 富士川楽座',emoji:'🎡',category:'spot',mapQuery:'道の駅 富士川楽座 富士市岩淵',visitorEvidence:'discovery',reviews:'富士山を眺めながらドライブ休憩や土産・食事を楽しむという旅行者の口コミ傾向。外国人来訪比率は未確認。',description:'富士山ビューと食事、買い物を組み合わせやすいドライブの立ち寄り候補。',tip:'サービスエリアと一般道路側のアクセス方法を事前確認。',source:'https://www.fujikawarakuza.co.jp/',reviewSource:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('富士川楽座'),tags:['food','photo','inbound']},
-{id:'obuchi-sasaba',title:'大淵笹場',emoji:'🍵',category:'spot',mapQuery:'大淵笹場 静岡県富士市大淵',visitorEvidence:'discovery',reviews:'緑の茶畑越しに富士山を撮影できる構図が評価される。外国人来訪人数は未確認。',description:'茶畑と富士山の写真を撮りたい旅行者向けのおすすめ候補。',tip:'茶畑は生産者の仕事場。畑には入らず、駐車・撮影マナーを守る。',source:'https://www.city.fuji.shizuoka.jp/documents/15755/r6fujikankou.pdf',reviewSource:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('大淵笹場 富士市'),tags:['photo','fuji','inbound']},
+{id:'obuchi-sasaba',title:'大淵笹場',emoji:'🍵',category:'spot',mapQuery:'大淵笹場 静岡県富士市大淵',visitorEvidence:'documented',reviews:'緑の茶畑越しに富士山を撮影できる構図が評価される。外国人来訪人数は未確認。',description:'茶畑と富士山の写真を撮りたい旅行者向けのおすすめ候補。',tip:'茶畑は生産者の仕事場。畑には入らず、駐車・撮影マナーを守る。',source:'https://www.city.fuji.shizuoka.jp/1035200000/p006949.html',reviewSource:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('大淵笹場 富士市'),tags:['photo','fuji','inbound']},
 {id:'fujikuru-inbound',title:'富士市サイクルステーション ふじクル',emoji:'🚴',category:'experience',mapQuery:'ふじクル 富士市',visitorEvidence:'route',reviews:'E-BIKE等を借りて景色を巡るための拠点。外国語レビュー件数・評価は未検証。',description:'市の音声マップ掲載地点。富士山夢の大橋だけで終わらないサイクル周遊の起点。',tip:'実際のレンタル予約と料金・車種は公式ページで確認。',source:'https://fuji-cycling.com/rental',reviewSource:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('ふじクル 富士市'),tags:['cycle','inbound']}
 ];
 export const evidenceLabels={
 documented:'外国人の来訪を公式確認',
 route:'外国人向け市公式周遊マップの対象',
 discovery:'訪日客向けの参考候補'
-};
-export const inboundStats={
-period:'2025年7月〜2026年6月（四半期調査集計）',
-estimatedVisitors:54329,koreanShare:39.2,chineseShare:19.9,taiwanShare:9.8,
-sampleResponses:191,source:'https://inbound-data.and-d.co.jp/muni/2210009/'
 };
 export function filterInbound(items,kind='all'){return kind==='all'?[...items]:items.filter(x=>x.category===kind)}
 export function evidenceTier(id){return ['documented','route','discovery'].includes(id)?id:'discovery'}
