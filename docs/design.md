@@ -54,3 +54,8 @@ ShareProvider：コピーとInstagramリンクのみ。投稿の自動化や投�
 - かぐや姫の竹採塚は伝承史跡、浅間/琴平/千人塚は考古学的古墳として別カテゴリ扱い。
 - 吉原の食事は価格マスタ未実装。商店街テーマを選んだ場合のみ食事候補を表示し、予算とは照合しない。
 - 詳細は [outdoor-heritage.md](outdoor-heritage.md)。
+
+## v0.5 訪日客向けディスカバリー
+- `src/inbound.mjs`: source URL / review URL / evidence level / mapQuery / 注意事項 をもつ編集用候補マスタ。
+- `index.html`: 訪日客タブ、カテゴリフィルタ、口コミへの外部リンクと根拠ラベル。
+- 本番でGoogle Places APIに移行するときはAPI利用規約・適切な帰属・秘匿キー・データ保持条件を先に確認。ライブ口コミと現在の編集メモを混同しない。
