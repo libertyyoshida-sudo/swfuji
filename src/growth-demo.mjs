@@ -1,11 +1,11 @@
 // Deterministic and explicitly fictional MVP data. No real visitors, reviews, bookings, payments or social posts.
 // Nationality/age are voluntarily reported in the *future design*, not inferred from visits.
 export const sampleMerchants=[
-{id:'m-factory',name:'紙と香りワークショップ（仮）',category:'ものづくり',topic:'factory',price:3500,commissionRate:0.12},
-{id:'m-yoshiwara',name:'吉原まち歩きガイド（仮）',category:'歴史・食',topic:'culture',price:4200,commissionRate:0.12},
-{id:'m-cycling',name:'港と工場のE-BIKEツアー（仮）',category:'サイクル',topic:'cycle',price:6800,commissionRate:0.12},
-{id:'m-night',name:'工場夜景フォトツアー（仮）',category:'撮影',topic:'photo',price:5500,commissionRate:0.12},
-{id:'m-heritage',name:'かぐや姫・古墳ガイド（仮）',category:'文化',topic:'culture',price:3800,commissionRate:0.12}
+{id:'m-factory',name:'紙と香りワークショップ（仮）',category:'ものづくり',topic:'factory',price:3500},
+{id:'m-yoshiwara',name:'吉原まち歩きガイド（仮）',category:'歴史・食',topic:'culture',price:4200},
+{id:'m-cycling',name:'港と工場のE-BIKEツアー（仮）',category:'サイクル',topic:'cycle',price:6800},
+{id:'m-night',name:'工場夜景フォトツアー（仮）',category:'撮影',topic:'photo',price:5500},
+{id:'m-heritage',name:'かぐや姫・古墳ガイド（仮）',category:'文化',topic:'culture',price:3800}
 ];
 export const sampleCohorts=[
 {country:'韓国',age:'18–29',source:'Instagram',interest:'photo',merchantId:'m-night',visits:740,plans:219,clicks:97,bookings:18},
