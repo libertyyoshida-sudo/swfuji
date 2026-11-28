@@ -65,3 +65,10 @@ ShareProvider：コピーとInstagramリンクのみ。投稿の自動化や投�
 
 ## v0.7 SNS成長デモの設計
 `growth.html`（全役割タブ）＋`src/growth-app.mjs`（UI）＋`src/growth-demo.mjs`（固定サンプルデータ、セグメント集計、UTMリンク生成）。旅行者の本体画面からリンクアウト。操作ログはブラウザのlocalStorageで模擬記録し架空集計と混ぜない。実計測のアーキテクチャ、属性の扱い、データ取得と同意、API要件は [docs/inbound-growth.md](inbound-growth.md) を参照。
+
+## v1.2 多地域切替の設計
+- `src/regions.mjs` が地域ID、旅程候補/出典/地図地点、地域名のローカライズを管理。
+- `src/region-i18n.mjs` は4新地域のタイトルと短い説明の初期5言語対応。
+- `index.html` の `state.area` と `activeSpots()` により旅程生成・探索を地域限定、`area` URLとlocalStorageが地域を保持。地域切替時にプランをリセット。
+- `growth.html?role=regions` は準備状況・新地域への入口。管理者に富士市以外の実データや架空予約を混在させない。
+- [運用設計](multi-region.md)。
