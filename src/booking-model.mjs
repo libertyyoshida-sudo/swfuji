@@ -32,7 +32,7 @@ export const COMMUNITY_GUIDES=[
 {id:'g01',name:'Haruka（デモ）',languages:['英語','日本語'],interests:['商店街','食文化','会話練習'],area:'吉原',availability:'週末・応相談',bio:'地域の商店街を一緒に歩きながら、英語で交流したい大学生という設定。',hostType:'language_exchange',ageVerified:false},
 {id:'g02',name:'Minjun（デモ）',languages:['韓国語','日本語','英語'],interests:['写真','工場夜景','会話練習'],area:'田子の浦',availability:'夕方・応相談',bio:'韓国語・日本語で景色や写真を楽しむ地域交流ホストという設定。',hostType:'language_exchange',ageVerified:false},
 {id:'g03',name:'Lin（デモ）',languages:['中国語','日本語'],interests:['かぐや姫','古墳','歴史'],area:'原田',availability:'日中・応相談',bio:'地元の文化・歴史を説明しながら外国語会話の練習をしたいホストという設定。',hostType:'language_exchange',ageVerified:false},
-{id:'g04',name:'カッシー（デモ）',languages:['日本語'],interests:['コンディショニング','クリケット','サッカー','水泳','スポーツ交流'],area:'富士市・静岡市',areas:['fuji','shizuoka'],availability:'日時・受入条件は未確認',bio:'コンディショニング、クリケット、サッカー、水泳を一緒に楽しむスポーツ交流ホストの掲載候補。言語・資格・参加受付は未確認。',hostType:'sports_exchange',ageVerified:false,hostIdentityVerified:false,bookingStatus:'not_connected'}
+{id:'g04',name:'カッシー（デモ）',languages:['日本語'],interests:['コンディショニング','クリケット','サッカー','水泳','サーフィン','スポーツ交流'],area:'富士市・静岡市',areas:['fuji','shizuoka'],availability:'日時・受入条件は未確認',bio:'コンディショニング、クリケット、サッカー、水泳、サーフィンを一緒に楽しむスポーツ交流ホストの掲載候補。言語・資格・参加受付は未確認。',hostType:'sports_exchange',ageVerified:false,hostIdentityVerified:false,bookingStatus:'not_connected'}
 ];
 export function matchGuides(guides,{language='',interest='',area=''}={}){
  return [...guides].map(g=>({guide:g,score:(language&&g.languages.includes(language)?4:0)+(interest&&g.interests.includes(interest)?3:0)+(area&&g.area===area?2:0)})).sort((a,b)=>b.score-a.score||a.guide.id.localeCompare(b.guide.id));
