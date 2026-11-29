@@ -2,7 +2,7 @@
 // All guide profiles and booking records are DEMO ONLY. Never mark guide as confirmed.
 import {bookingQuote,COMMUNITY_GUIDES} from './booking-model.mjs';
 export const GUIDE_STATES=['later','selected','none'];
-export function availableGuides(areaId){return areaId==='fuji'?COMMUNITY_GUIDES:[];}
+export function availableGuides(areaId){return COMMUNITY_GUIDES.filter(g=>(g.areas||['fuji']).includes(areaId));}
 export function makeDraft({areaId='fuji',mode='plan',experienceId=null,basePriceYen=0,guests=2,guideExpenseYen=0,tipYen=0}={}){
  if(!['plan','experience'].includes(mode))throw Error('Invalid booking mode');
  const draft={areaId,mode,experienceId,basePriceYen,guests,guideExpenseYen,tipYen,guideState:'later',guideId:null};
