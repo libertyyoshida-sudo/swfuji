@@ -38,5 +38,5 @@ export function postServiceSummary(booking){
 }
 // No review aggregates or real-face image URL may be inferred from this demo state.
 export function facePreview(booking){
- return Boolean(booking?.isDemo&&booking?.demoStage==='completed_preview'&&booking.guideState==='selected');
+ return Boolean(booking?.isDemo&&booking?.id&&booking?.date&&booking.guideState==='selected'&&booking.guideId);
 }
