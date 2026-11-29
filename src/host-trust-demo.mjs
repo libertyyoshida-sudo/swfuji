@@ -3,8 +3,8 @@
 import {TIP_CHOICES_YEN} from './booking-model.mjs';
 export const FACE_PREVIEW_MODE='illustration_demo_only';
 export const TIP_TIMING=['after_experience','on_site'];
-export function hostFaceAccess({bookingConfirmed=false,hostIdentityVerified=false,selectedHostId=null,bookingHostId=null}={}){
- return Boolean(bookingConfirmed&&hostIdentityVerified&&selectedHostId&&bookingHostId===selectedHostId);
+export function hostFaceAccess({bookingConfirmed=false,hostIdentityVerified=false,hostPhotoConsent=false,selectedHostId=null,bookingHostId=null}={}){
+ return Boolean(bookingConfirmed&&hostIdentityVerified&&hostPhotoConsent&&selectedHostId&&bookingHostId===selectedHostId);
 }
 export function makeExperienceDemo(booking){
  if(!booking||!booking.isDemo)throw Error('Only a saved demo booking may be simulated');
