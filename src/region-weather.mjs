@@ -25,7 +25,9 @@ omaezaki:{outdoorId:'omaezaki-lighthouse',fallbackIds:["omaezaki-power","omaezak
 kikugawa:{outdoorId:'kikugawa-terrace',fallbackIds:["kikugawa-kuroda"],localHostIdea:'茶づくりと代官屋敷の歴史を、地元の人から聞いて短時間で巡る。',outdoorStory:'茶畑と棚田を見たいが雨で農道に入りにくい…',badWeatherHook:'代官屋敷の資料展示など文化を知る。営業は要確認。'},
 mori:{outdoorId:'mori-oguni',fallbackIds:["mori-history"],localHostIdea:'小國神社の季節や遠州の古い町並みを地元の人に案内してもらう。',outdoorStory:'小國神社の参道散策を楽しみにしていたが大雨…',badWeatherHook:'歴史資料館などの屋内展示を探し、地域の物語を聞く。'},
 yoshida:{outdoorId:'yoshida-koyama',fallbackIds:["yoshida-exhibit"],localHostIdea:'戦国の城跡やうなぎなど、地元の歴史と食を住民から教わる。',outdoorStory:'小山城の展望台からの景色が見えない…',badWeatherHook:'同施設の歴史展示室などを楽しむ。開館は要確認。'},
-kawanehon:{outdoorId:'kawanehon-lake',fallbackIds:["kawanehon-music","kawanehon-tea"],localHostIdea:'奥大井の鉄道・茶・山の暮らしを地元の人と語りながら体験する。',outdoorStory:'湖上駅の景観を楽しむ予定が雨や交通条件で難しい…',badWeatherHook:'音戯の郷・茶茗舘の体験候補へ切り替える。'}
+kawanehon:{outdoorId:'kawanehon-lake',fallbackIds:["kawanehon-music","kawanehon-tea"],localHostIdea:'奥大井の鉄道・茶・山の暮らしを地元の人と語りながら体験する。',outdoorStory:'湖上駅の景観を楽しむ予定が雨や交通条件で難しい…',badWeatherHook:'音戯の郷・茶茗舘の体験候補へ切り替える。'},
+shimizucho:{outdoorId:'shimizucho-kakita',fallbackIds:['shimizucho-water'],localHostIdea:'富士山の湧水と地域の水文化を地元の人と探す。',outdoorStory:'柿田川湧水の散策を予定したが雨が強い…',badWeatherHook:'水の文化を知る屋内学習候補へ切り替える。開催・開館は未確認。'},
+nagaizumi:{outdoorId:'nagaizumi-ayutsubo',fallbackIds:['nagaizumi-buffet'],localHostIdea:'滝と溶岩の物語、芸術や地域の暮らしを地元の人と知る。',outdoorStory:'鮎壺の滝を楽しみに来たが雨で近づきにくい…',badWeatherHook:'美術館など屋内の文化へ切り替える。'}
 };
 export function leadAttraction(areaId,spots,weather='sunny'){
  const p=regionJourneys[areaId];if(!p)return spots[0]||null;
