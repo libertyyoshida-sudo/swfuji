@@ -26,7 +26,9 @@ export const areas=[
 {id:'kikugawa',name:'菊川市',en:'Kikugawa City',ko:'기쿠가와시',zhCN:'菊川市',zhTW:'菊川市',icon:'🍵',slogan:'緑の茶畑、雨なら代官屋敷とお茶を知る。',hook:'茶畑・横地城跡・黒田家代官屋敷',hero:'🍵 🌿 📜',keywords:["photo","history","food"],featured:'茶畑の向こうに、暮らしの物語。',prefecture:'静岡県'},
 {id:'mori',name:'森町',en:'Mori Town',ko:'모리마치',zhCN:'森町',zhTW:'森町',icon:'⛩️',slogan:'小國神社の季節を、雨なら歴史と地元の味へ。',hook:'小國神社・森の歴史・遠州の食',hero:'⛩️ 🌳 🍵',keywords:["photo","history","food"],featured:'森町の奥行きを見つける。',prefecture:'静岡県'},
 {id:'yoshida',name:'吉田町',en:'Yoshida Town',ko:'요시다정',zhCN:'吉田町',zhTW:'吉田町',icon:'🏯',slogan:'小山城からの眺望、雨なら戦国の資料と食。',hook:'小山城・吉田公園・うなぎ',hero:'🏯 🌷 🐟',keywords:["photo","history","food"],featured:'小さな町の戦国ストーリー。',prefecture:'静岡県'},
-{id:'kawanehon',name:'川根本町',en:'Kawanehon Town',ko:'가와네혼정',zhCN:'川根本町',zhTW:'川根本町',icon:'🚂',slogan:'奥大井の湖上駅、雨なら音と茶の体験へ。',hook:'奥大井湖上駅・音戯の郷・茶茗舘',hero:'🚂 🌉 🍵',keywords:["photo","nature","history"],featured:'車窓の先の、もう一つの旅。',prefecture:'静岡県'}
+{id:'kawanehon',name:'川根本町',en:'Kawanehon Town',ko:'가와네혼정',zhCN:'川根本町',zhTW:'川根本町',icon:'🚂',slogan:'奥大井の湖上駅、雨なら音と茶の体験へ。',hook:'奥大井湖上駅・音戯の郷・茶茗舘',hero:'🚂 🌉 🍵',keywords:["photo","nature","history"],featured:'車窓の先の、もう一つの旅。',prefecture:'静岡県'},
+{"id":"shimizucho","name":"清水町","en":"Shimizu Town","ko":"시미즈초","zhCN":"清水町","zhTW":"清水町","icon":"💧","slogan":"柿田川の湧水を見に、雨なら水の暮らしを知る。","hook":"柿田川公園・水の文化・地域の散策","hero":"💧 🌿 🌊","keywords":["nature","photo","history"],"featured":"有名観光地の隣にある湧水の町。","prefecture":"静岡県"},
+{"id":"nagaizumi","name":"長泉町","en":"Nagaizumi Town","ko":"나가이즈미초","zhCN":"长泉町","zhTW":"長泉町","icon":"🌊","slogan":"鮎壺の滝を眺め、雨なら美術と文学を楽しむ。","hook":"鮎壺の滝・美術館・自然散策","hero":"🌊 🎨 🌳","keywords":["nature","photo","art"],"featured":"通り過ぎるだけでは出会えない暮らし。","prefecture":"静岡県"}
 ];
 const prefectureFor=id=>areas.find(a=>a.id===id)?.prefecture||'静岡県';
 const entry=(area,id,title,emoji,category,tags,indoor,minutes,description,mapQuery,source,note)=>({
@@ -113,7 +115,13 @@ entry('yoshida','exhibit','小山城の歴史展示室','📜','history',["histo
 entry('yoshida','park','吉田公園・季節の花','🌷','nature',["nature","photo"],false,55,'海沿いの町にある季節の花を楽しむ公園。','吉田公園 静岡県榛原郡吉田町','https://www.town.yoshida.shizuoka.jp/sea_garden/miryoku/','荒天・風雨時の屋外散策は控える。'),
 entry('kawanehon','lake','奥大井湖上駅と湖上の景観','🚂','photo',["nature","photo"],false,90,'奥大井の山と湖に囲まれた鉄道駅と眺望。','奥大井湖上駅 静岡県榛原郡川根本町','https://www.town.kawanehon.shizuoka.jp/kanko_site/meguru/index.html','大井川鐵道の運行・道路・橋・天候・交通所要時間を確認。'),
 entry('kawanehon','music','奥大井 音戯の郷','🎵','history',["history","indoor"],true,60,'音に関する体験型の屋内施設。','奥大井音戯の郷 静岡県榛原郡川根本町千頭','https://www.town.kawanehon.shizuoka.jp/shisetsu/5/1320.html','営業・体験受付・料金を確認。'),
-entry('kawanehon','tea','フォーレなかかわね茶茗舘','🍵','food',["food","history","indoor"],true,55,'川根茶をテーマにしたお茶の体験施設。','フォーレなかかわね茶茗舘 静岡県榛原郡川根本町水川','https://www.town.kawanehon.shizuoka.jp/shisetsu/5/1320.html','茶体験の実施日・受入人数・営業は公式に確認。')
+entry('kawanehon','tea','フォーレなかかわね茶茗舘','🍵','food',["food","history","indoor"],true,55,'川根茶をテーマにしたお茶の体験施設。','フォーレなかかわね茶茗舘 静岡県榛原郡川根本町水川','https://www.town.kawanehon.shizuoka.jp/shisetsu/5/1320.html','茶体験の実施日・受入人数・営業は公式に確認。'),
+entry('shimizucho','kakita','柿田川公園・湧水群','💧','nature',["nature","photo"],false,60,'富士山の湧水と緑の小径を歩く。','柿田川公園 静岡県駿東郡清水町','https://www.town.shimizu.shizuoka.jp/','湧水池の立入制限を守り、増水・雨天時は散策路の安全を確認。'),
+entry('shimizucho','water','清水町の水と暮らしを知る展示・屋内学習','🏛️','history',["history","indoor"],true,50,'町の水と生活史を屋内で学ぶ候補。受入先があるかは未調査。','清水町 図書館 静岡県駿東郡清水町','https://www.town.shimizu.shizuoka.jp/','特定の展示や案内の開催・開館状況は未確認。天候が悪い日の屋内候補を施設側に確認。'),
+entry('shimizucho','town','清水町の湧水・まち歩き','🌿','nature',["nature","photo"],false,55,'湧水と水の暮らしを地元の人と歩いて知る。','清水町 湧水 静岡県駿東郡清水町','https://www.town.shimizu.shizuoka.jp/','町内の公共歩道を利用し、個人敷地には立ち入らない。'),
+entry('nagaizumi','ayutsubo','鮎壺の滝','🌊','nature',["nature","photo"],false,60,'市街地近くの滝と溶岩地形を楽しむ。','鮎壺の滝 静岡県駿東郡長泉町','https://www.town.nagaizumi.lg.jp/','雨天時の増水・滑りやすい地面・橋の通行規制を確認。'),
+entry('nagaizumi','buffet','ベルナール・ビュフェ美術館','🎨','history',["art","history","indoor"],true,75,'美術館で絵画を鑑賞する屋内の過ごし方。','ベルナール・ビュフェ美術館 静岡県駿東郡長泉町','https://www.buffet-museum.jp/','営業日・企画展・料金・交通を事前確認。'),
+entry('nagaizumi','parks','長泉町の散策と水辺','🌳','nature',["nature","photo"],false,50,'滝の周辺や緑地の風景を歩く。','長泉町 鮎壺周辺 静岡県駿東郡長泉町','https://www.town.nagaizumi.lg.jp/','歩行ルートや安全・開放状況を事前に確認。')
 ];
 export const areaById=id=>areas.find(a=>a.id===id)||areas[0];
 export const prefectureGroups=()=>[...new Set(areas.map(a=>a.prefecture||'静岡県'))].map(prefecture=>({prefecture,items:areas.filter(a=>(a.prefecture||'静岡県')===prefecture)}));
