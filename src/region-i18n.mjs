@@ -1,6 +1,12 @@
 // MVP multilingual editorial labels. Data IDs/map coordinates remain language-neutral.
 // Full native review of historical explanations is required before commercial launch.
 export const regionTranslations={
+'shimizucho-kakita':[["Kakita River Springs","가키타강 용천수","柿田川涌泉","柿田川湧泉"],["Walk along clear springs and greenery.","맑은 용천수와 녹지를 거닐어 보세요.","沿清澈涌泉与绿地散步。","沿清澈湧泉與綠地散步。"]],
+'shimizucho-water':[["Shimizu Town Water and Community Exhibit Idea","시미즈초 물 문화 실내 체험 구상","清水町水文化室内体验构想","清水町水文化室內體驗構想"],["Potential indoor local-history activity; exhibition availability is unconfirmed.","지역 물 문화의 실내 학습 구상이며 실제 운영은 미확인입니다.","水文化室内学习构想，尚未确认实际活动。","水文化室內學習構想，尚未確認實際活動。"]],
+'shimizucho-town':[["Shimizu Springs Neighborhood Walk","시미즈초 샘물 마을 산책","清水町涌泉街区漫步","清水町湧泉街區漫步"],["Discover the town and its spring-fed landscape.","샘물과 지역 주민의 생활을 살펴보세요.","探索涌泉与当地生活。","探索湧泉與在地生活。"]],
+'nagaizumi-ayutsubo':[["Ayutsubo Falls","아유쓰보 폭포","鲇壶瀑布","鮎壺瀑布"],["Enjoy a waterfall and lava landscape in safe weather.","안전한 날씨에 폭포와 용암 지형을 감상하세요.","天气安全时欣赏瀑布与熔岩地形。","天氣安全時欣賞瀑布與熔岩地形。"]],
+'nagaizumi-buffet':[["Bernard Buffet Museum","베르나르 뷔페 미술관","贝尔纳·布菲美术馆","貝爾納·布菲美術館"],["Discover painting and art indoors.","실내에서 그림과 예술을 감상하세요.","在室内欣赏绘画与艺术。","在室內欣賞繪畫與藝術。"]],
+'nagaizumi-parks':[["Nagaizumi Green Spaces","나가이즈미 녹지 산책","长泉绿地散步","長泉綠地散步"],["A neighborhood walk through local greenery.","마을의 녹지를 산책하세요.","在当地绿地漫步。","在在地綠地漫步。"]],
 'fukuroi-yuri':[["Kasui Lily Garden","가스이 백합 정원","可睡百合园","可睡百合園"],["Seasonal lily garden; check opening dates.","개원 기간을 확인해야 하는 계절 백합 정원.","季节性百合花园，请确认开放时间。","季節性百合花園，請確認開放時間。"]],
 'fukuroi-tea-museum':[["Fukuroi Tea Culture Museum","후쿠로이 차 문화자료관","袋井茶文化资料馆","袋井茶文化資料館"],["Discover tea cultures and utensils indoors.","실내에서 차 문화와 다구를 알아보세요.","在室内了解茶文化与茶具。","在室內了解茶文化與茶具。"]],
 'fukuroi-temple':[["Hattasan Temple","홋타산 절","法多山尊永寺","法多山尊永寺"],["Walk around a historic temple and taste local sweets.","옛 사찰과 지역 명물 경단을 즐겨보세요.","参访古刹并品尝当地团子。","參訪古剎並品嚐在地糰子。"]],
@@ -88,6 +94,8 @@ export function localizeRegionSpot(spot,locale){
  return {...spot,title:info[0][i],description:info[1][i]};
 }
 const areaCopyMap={
+shimizucho:{en:['The world of clear spring water, close to Mt Fuji.','Kakita Springs · local water stories'],ko:['후지산 아래 맑은 용천수와 마을 이야기.','가키타강 · 샘물 문화'],'zh-CN':['富士山下的清泉与小镇故事。','柿田川 · 涌泉文化'],'zh-TW':['富士山下的清泉與小鎮故事。','柿田川 · 湧泉文化']},
+nagaizumi:{en:['Waterfalls, art and a quiet local town.','Ayutsubo Falls · art museums'],ko:['폭포와 미술, 조용한 마을을 즐겨보세요.','아유쓰보 폭포 · 미술관'],'zh-CN':['瀑布、艺术与宁静的小镇。','鲇壶瀑布 · 美术馆'],'zh-TW':['瀑布、藝術與寧靜的小鎮。','鮎壺瀑布 · 美術館']},
 fukuroi:{en:["Seasonal flowers and local tea beyond temple paths.","Outdoor views · rainy day discoveries"],ko:["계절 꽃과 지역의 차 문화를 만나보세요.","야외 풍경 · 비 오는 날의 발견"],'zh-CN':["探索时令花卉与当地茶文化。","户外景色与雨天体验"],'zh-TW':["探索時令花卉與在地茶文化。","戶外景色與雨天體驗"]},
 kosai:{en:["Lake views, historic checkpoints and local food.","Outdoor views · rainy day discoveries"],ko:["호수 풍경과 옛 관문, 지역 음식을 만나보세요.","야외 풍경 · 비 오는 날의 발견"],'zh-CN':["湖景、古关所与当地美食。","户外景色与雨天体验"],'zh-TW':["湖景、古關所與在地美食。","戶外景色與雨天體驗"]},
 omaezaki:{en:["A seaside cape with local seafood stories.","Outdoor views · rainy day discoveries"],ko:["바닷가 곶과 해산물 이야기.","야외 풍경 · 비 오는 날의 발견"],'zh-CN':["海岬风景与海鲜故事。","户外景色与雨天体验"],'zh-TW':["海岬風景與海鮮故事。","戶外景色與雨天體驗"]},
