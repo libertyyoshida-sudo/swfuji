@@ -39,7 +39,7 @@ const state={page:'home',area:startingArea,filter:'all',interests:['night','phot
 if(startingArea!=='fuji')state.interests=[...areaById(startingArea).keywords];
 const yen=n=>'¥'+n.toLocaleString('ja-JP');
 const currentArea=()=>areaById(state.area);
-const activeSpots=()=>[...getAreaSpots(state.area,spots).map(s=>state.area==='fuji'||isPrefectureArea(state.area)?s:localizeRegionSpot(s,locale)),...sportsForArea(state.area).map(s=>localizeSport(s,locale))];
+const activeSpots=()=>[...(isPrefectureArea(state.area)?genericPrefectureSpots(state.area,locale):getAreaSpots(state.area,spots).map(s=>state.area==='fuji'?s:localizeRegionSpot(s,locale))),...sportsForArea(state.area).map(s=>localizeSport(s,locale))];
 const activeSports=()=>sportsForArea(state.area).map(s=>localizeSport(s,locale));
 const activeExperiences=()=>state.area==='fuji'?experiences:[];
 const activeThemes=()=>state.area==='fuji'?themes:themes.filter(([id])=>activeSpots().some(s=>s.tags.includes(id)||s.category===id));
