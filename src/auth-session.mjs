@@ -1,7 +1,10 @@
 // Thin wrapper over the vendored official Neon Auth SDK (@neon/neon-js 0.10.2, src/vendor/neon-auth.mjs).
 // Default off; the SDK is loaded lazily only when enabled. The SDK keeps the session in its HTTP-only cookie.
 export const AUTH_ENABLED=false;
-export const AUTH_URL='https://ep-wandering-unit-bibjs78v.neonauth.c-5.ap-southeast-1.aws.neon.tech/neondb/auth';
+// Served and proxied by the dev Worker on one origin (first-party cookies; Safari ITP / SameSite=Strict).
+export const DEV_ORIGIN='https://swfuji-api-dev.libertyyoshida.workers.dev';
+export const AUTH_URL=DEV_ORIGIN+'/neondb/auth';
+export const liveOn=origin=>origin===DEV_ORIGIN;
 const email=/^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 const jwt=/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
 const loadSdk=async()=>(await import('./vendor/neon-auth.mjs')).createAuthClient(AUTH_URL);
@@ -28,6 +31,12 @@ export function createAuthSession({enabled=AUTH_ENABLED,loadClient=loadSdk}={}){
    if(!email.test(em)||!/^\d{6}$/.test(String(otp)))return enabled?invalid:{ok:false,error:'disabled'};
    return run(c=>c.emailOtp.verifyEmail({email:em,otp:String(otp)}));
   },
+  resendVerification:async e=>{
+   const em=norm(e);
+   if(!enabled)return {ok:false,error:'disabled'};
+   if(!email.test(em))return invalid;
+   return run(c=>c.emailOtp.sendVerificationOtp({email:em,type:'email-verification'}));
+  },
   signIn:async(e,password)=>{
    const em=norm(e);
    if(!enabled)return {ok:false,error:'disabled'};
@@ -42,3 +51,15 @@ export function createAuthSession({enabled=AUTH_ENABLED,loadClient=loadSdk}={}){
   }
  };
 }
+const messages={
+ invalid:'入力内容を確認してください / Please check your input.',
+ invalid_credentials:'メールまたはパスワードが違います / Wrong email or password.',
+ unverified:'メール確認が必要です / Please verify your email first.',
+ rate_limited:'しばらく待ってから再度お試しください / Too many attempts. Please wait.',
+ unavailable:'現在利用できません / Currently unavailable.',
+ disabled:'準備中です / Not available yet.',
+ code_sent:'確認コードを送信しました（届くまで数分かかる場合があります） / Code sent (may take a few minutes).',
+ verified:'メールを確認しました。ログインしてください / Email verified. Please sign in.',
+ signed_out:'ログアウトしました / Signed out.'
+};
+export const authMessage=code=>Object.hasOwn(messages,code)?messages[code]:messages.unavailable;

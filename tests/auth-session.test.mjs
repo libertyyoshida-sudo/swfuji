@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {AUTH_URL,AUTH_ENABLED,createAuthSession} from '../src/auth-session.mjs';
+import {AUTH_URL,AUTH_ENABLED,DEV_ORIGIN,liveOn,createAuthSession} from '../src/auth-session.mjs';
 const jwt='eyJhbGciOiJFZERTQSJ9.eyJzdWIiOiJ4In0.c2ln';
 function fake(over={}){
  const calls=[];
  const ok=(data=null)=>async(...a)=>{calls.push(a);return {data,error:null};};
  return {calls,client:{
-  signUp:{email:ok({user:{}})},signIn:{email:ok({user:{},session:{}})},signOut:ok(),
-  emailOtp:{verifyEmail:ok({status:true})},getSession:async()=>({data:{session:{token:jwt},user:{emailVerified:true}},error:null}),...over}};
+  signUp:{email:ok({user:{}})},forgetPassword:{emailOtp:ok({success:true})},signIn:{email:ok({user:{},session:{}})},signOut:ok(),
+  emailOtp:{verifyEmail:ok({status:true}),sendVerificationOtp:ok({success:true}),resetPassword:ok({success:true})},getSession:async()=>({data:{session:{token:jwt},user:{emailVerified:true}},error:null}),...over}};
 }
 test('default off; disabled session never loads the SDK',async()=>{
  assert.equal(AUTH_ENABLED,false);
@@ -16,8 +16,10 @@ test('default off; disabled session never loads the SDK',async()=>{
  assert.deepEqual(await s.signIn('a@example.com','password123'),{ok:false,error:'disabled'});
  assert.equal(await s.getToken(),null);assert.equal(loaded,false);
 });
-test('auth URL is the confirmed dev Neon Auth endpoint',()=>{
- const u=new URL(AUTH_URL);assert.equal(u.protocol,'https:');assert.match(u.hostname,/\.neonauth\..*\.neon\.tech$/);assert.equal(u.pathname,'/neondb/auth');
+test('auth goes through the same-origin Worker proxy; live only on the dev Worker origin, never on GitHub Pages',()=>{
+ assert.equal(DEV_ORIGIN,'https://swfuji-api-dev.libertyyoshida.workers.dev');assert.equal(AUTH_URL,DEV_ORIGIN+'/neondb/auth');
+ assert.equal(liveOn(DEV_ORIGIN),true);
+ for(const o of ['https://libertyyoshida-sudo.github.io','http://localhost:8080',undefined,'null',DEV_ORIGIN+'.evil.example'])assert.equal(liveOn(o),false);
 });
 test('getToken returns only a compact JWT from session.token (set-auth-jwt), null otherwise',async()=>{
  assert.equal(await createAuthSession({enabled:true,loadClient:async()=>fake().client}).getToken(),jwt);
@@ -64,9 +66,22 @@ test('vendored SDK is pinned and the wrapper never persists tokens itself',()=>{
  const src=readFileSync(new URL('../src/auth-session.mjs',import.meta.url),'utf8');
  assert.doesNotMatch(src,/localStorage|sessionStorage|document\.cookie|console\./);
 });
-test('account page wires the SDK session into the account API behind both flags',()=>{
+test('account page: auth UI only on the live origin, autocomplete hints, no raw error output',()=>{
  const html=readFileSync(new URL('../account.html',import.meta.url),'utf8');
- assert.match(html,/<form id="sign-in" hidden/);assert.match(html,/id="sign-out" hidden/);
- assert.match(html,/ACCOUNT_API_ENABLED&&AUTH_ENABLED/);assert.match(html,/getToken:auth\.getToken/);
- assert.match(html,/autocomplete="current-password"/);assert.doesNotMatch(html,/innerHTML=[^;]*error/);
+ assert.match(html,/<div id="auth" hidden>/);assert.match(html,/const live=liveOn\(location\.origin\)/);
+ assert.match(html,/getToken:auth\.getToken/);assert.match(html,/autocomplete="current-password"/);assert.match(html,/autocomplete="new-password"/);
+ assert.match(html,/autocomplete="one-time-code"/);assert.match(html,/font-size:16px/);
+ assert.doesNotMatch(html,/innerHTML=[^;]*(error|message)/);assert.match(html,/textContent=code\?authMessage/);
+});
+test('auth messages are fixed bilingual strings; unknown falls back safely',async()=>{
+ const {authMessage}=await import('../src/auth-session.mjs');
+ for(const c of ['invalid','invalid_credentials','unverified','rate_limited','unavailable','disabled','code_sent','verified','signed_out'])assert.match(authMessage(c),/ \/ /);
+ assert.equal(authMessage('__proto__'),authMessage('unavailable'));assert.equal(authMessage('<x>'),authMessage('unavailable'));
+});
+test('sign-up verification: resend OTP uses the email-verification type',async()=>{
+ const f=fake();const s=createAuthSession({enabled:true,loadClient:async()=>f.client});
+ assert.deepEqual(await s.resendVerification(' A@example.com'),{ok:true});
+ assert.deepEqual(f.calls,[[{email:'a@example.com',type:'email-verification'}]]);
+ assert.deepEqual(await s.resendVerification('bad'),{ok:false,error:'invalid'});
+ assert.deepEqual(await createAuthSession({loadClient:async()=>f.client}).resendVerification('a@example.com'),{ok:false,error:'disabled'});
 });
