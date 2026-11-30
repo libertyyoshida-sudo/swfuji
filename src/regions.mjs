@@ -130,5 +130,5 @@ export const prefectureGroups=()=>[...new Set(areas.map(a=>a.prefecture||'静岡
 export function resolveArea(id){return (areas.some(a=>a.id===id)||isPrefectureArea(id)||isWorldArea(id))?id:'fuji'}
 export function getAreaSpots(id,fujiSpots=[]){const region=resolveArea(id);return region==='fuji'?[...fujiSpots]:isPrefectureArea(region)?genericPrefectureSpots(region):isWorldArea(region)?worldSearchSpots(region):regionSpots.filter(s=>s.area===region)}
 export const areaLabel=(area,locale)=>({ja:area.name,en:area.en,ko:area.ko,'zh-CN':area.zhCN,'zh-TW':area.zhTW}[locale]||area.en);
-export const areaSearch=(area,keyword)=>[keyword,area.en||area.name,area.countryEn||area.prefecture||(area.id==='fuji'?'静岡県':'')].filter(Boolean).join(' ');
+export const areaSearch=(area,keyword)=>isWorldArea(area.id)?[keyword,area.en,area.countryEn].filter(Boolean).join(' '):[keyword,area.name,area.prefecture||'静岡県'].filter(Boolean).join(' ');
 export function areaLink(areaId,locale='ja'){const p=new URLSearchParams({area:resolveArea(areaId),lang:locale});return '?'+p.toString()}
