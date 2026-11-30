@@ -1,16 +1,17 @@
 // Provider-agnostic client for authenticated traveler APIs.
-// Disabled until the Neon Auth contract is verified with a real development token.
+// Default off; account.html enables it only on the same-origin dev Worker (liveOn).
 export const ACCOUNT_API_ENABLED=false;
 const base='https://swfuji-api-dev.libertyyoshida.workers.dev';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const errors={400:'invalid',401:'signed_out',403:'forbidden',404:'not_cancellable',409:'conflict'};
 export function createAccountClient({enabled=ACCOUNT_API_ENABLED,getToken=async()=>null,fetcher=globalThis.fetch}={}){
- const call=async(path,method='GET')=>{
+ const call=async(path,method='GET',retry=true)=>{
   if(!enabled)return {ok:false,error:'disabled'};
   let token;try{token=await getToken();}catch{token=null;}
   if(typeof token!=='string'||!token)return {ok:false,error:'signed_out'};
   try{
    const r=await fetcher(base+path,{method,credentials:'omit',cache:'no-store',headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(8000)});
+   if(r.status===401&&retry)return call(path,method,false);
    if(!r.ok)return {ok:false,error:errors[r.status]||'unavailable'};
    return {ok:true,data:await r.json()};
   }catch{return {ok:false,error:'unavailable'};}

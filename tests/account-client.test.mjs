@@ -39,3 +39,18 @@ test('cancel requires uuid and maps errors without leaking details',async()=>{
  assert.deepEqual(await c.cancelBooking(id),{ok:false,error:'unavailable'});
  assert.deepEqual(await c.cancelBooking('../x'),{ok:false,error:'invalid'});
 });
+test('expired token: retries once with a freshly fetched token, then reports signed_out',async()=>{
+ const tokens=['old','new'];const auths=[];
+ const c=createAccountClient({enabled:true,getToken:async()=>tokens.shift()??'x',fetcher:async(url,init)=>{auths.push(init.headers.Authorization);return auths.length===1?new Response('{}',{status:401}):ok({bookings:[]});}});
+ assert.deepEqual(await c.listBookings(),{ok:true,bookings:[]});assert.deepEqual(auths,['Bearer old','Bearer new']);
+ let n=0;const d=createAccountClient({enabled:true,getToken:async()=>'t',fetcher:async()=>{n++;return new Response('{}',{status:401});}});
+ assert.deepEqual(await d.register(),{ok:false,error:'signed_out'});assert.equal(n,2);
+ let m=0;const e=createAccountClient({enabled:true,getToken:async()=>'t',fetcher:async()=>{m++;return new Response('{}',{status:403});}});
+ assert.deepEqual(await e.register(),{ok:false,error:'forbidden'});assert.equal(m,1);
+});
+test('account page registers the traveler before loading history and wires cancel with confirmation',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const html=readFileSync(new URL('../account.html',import.meta.url),'utf8');
+ assert.match(html,/const reg=await api\.register\(\)/);assert.match(html,/reg\.ok\?await api\.listBookings\(\):reg/);
+ assert.match(html,/closest\('\[data-cancel\]'\)/);assert.match(html,/confirm\(/);assert.match(html,/api\.cancelBooking\(/);
+});
