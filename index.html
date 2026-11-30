@@ -12,7 +12,13 @@ import {outdoorSpots} from './src/outdoors.mjs';
 import {heritageSpots,yoshiwaraDining} from './src/heritage.mjs';
 import {inboundSpots,evidenceLabels,filterInbound} from './src/inbound.mjs';
 import {cameras,mapSearchPresets,buildFujiMapsSearch} from './src/visit-tools.mjs';
-import {searchDestinations} from './src/area-search.mjs';
+import {searchDestinations,setCatalogRegions} from './src/area-search.mjs';
+import {loadCatalogRegions} from './src/catalog-client.mjs';
+loadCatalogRegions().then(({items})=>{
+ setCatalogRegions(items);
+ const input=document.getElementById('destination-search');
+ if(input?.value.trim()&&typeof input.oninput==='function')input.oninput();
+});
 import {areas,prefectureGroups,areaById,resolveArea,getAreaSpots,areaLabel,areaSearch,areaLink} from './src/regions.mjs';
 import {prefectures,prefectureAreaId,isPrefectureArea,prefectureById,genericPrefectureSpots,nationwidePrefectureGroups,areasForPrefecture} from './src/prefectures.mjs';
 import {countries,worldGroups,worldAreaId,countryByCode,countryIdeas,isWorldArea,worldSearchSpots} from './src/world.mjs';
