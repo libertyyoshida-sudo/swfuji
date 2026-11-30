@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {searchDestinations} from '../src/area-search.mjs';
+test('search countries, prefectures and cities in Japanese and English',()=>{for(const [q,id] of [['バングラ','world-bd'],['Bangladesh','world-bd'],['静岡','pref-shizuoka'],['Sreemangal','world-bd-srimangal'],['富士市','fuji'],['ＢＤ','world-bd']])assert.ok(searchDestinations(q).some(x=>x.id===id),q);assert.deepEqual(searchDestinations('zzzzzzzz'),[]);assert.deepEqual(searchDestinations(' '),[]);});
