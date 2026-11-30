@@ -6,3 +6,4 @@ test('半日は2件',()=>assert.equal(makePlan(spots,[],{...r,duration:'half'}).
 test('金額は単価×人数',()=>assert.equal(calculateTotal(4400,2),8800));
 test('不正人数拒否',()=>assert.throws(()=>calculateTotal(4400,0)));
 test('日付検証',()=>{assert.equal(validDate('2026-12-06'),true);assert.equal(validDate('2026-02-30'),false)})
+test('日付検証はタイムゾーン非依存',()=>{for(const d of ['2026-01-01','2026-12-31','2028-02-29'])assert.equal(validDate(d),true,d);for(const d of ['2027-02-29','2026-13-01','2026-00-10','2026-1-1',''])assert.equal(validDate(d),false,d)})

@@ -9,5 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run all MVP tests
-        run: node --test tests/*.test.mjs
+      - name: Run all MVP tests (UTC)
+        run: TZ=UTC node --test tests/*.test.mjs
+      - name: Run all MVP tests (Asia/Tokyo)
+        run: TZ=Asia/Tokyo node --test tests/*.test.mjs
