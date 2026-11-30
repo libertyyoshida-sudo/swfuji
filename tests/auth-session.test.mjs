@@ -85,3 +85,20 @@ test('sign-up verification: resend OTP uses the email-verification type',async()
  assert.deepEqual(await s.resendVerification('bad'),{ok:false,error:'invalid'});
  assert.deepEqual(await createAuthSession({loadClient:async()=>f.client}).resendVerification('a@example.com'),{ok:false,error:'disabled'});
 });
+test('password reset: request never reveals account existence; reset validates code and new password',async()=>{
+ const f=fake();const s=createAuthSession({enabled:true,loadClient:async()=>f.client});
+ assert.deepEqual(await s.requestPasswordReset(' A@example.com '),{ok:true});
+ const missing=createAuthSession({enabled:true,loadClient:async()=>fake({forgetPassword:{emailOtp:async()=>({data:null,error:{status:400,code:'USER_NOT_FOUND'}})}}).client});
+ assert.deepEqual(await missing.requestPasswordReset('b@example.com'),{ok:true});
+ const limited=createAuthSession({enabled:true,loadClient:async()=>fake({forgetPassword:{emailOtp:async()=>({data:null,error:{status:429}})}}).client});
+ assert.deepEqual(await limited.requestPasswordReset('b@example.com'),{ok:false,error:'rate_limited'});
+ assert.deepEqual(await s.resetPassword('a@example.com','123456','newpassword1'),{ok:true});
+ assert.deepEqual(await s.resetPassword('a@example.com','12345','newpassword1'),{ok:false,error:'invalid'});
+ assert.deepEqual(await s.resetPassword('a@example.com','123456','short'),{ok:false,error:'invalid'});
+ assert.deepEqual(f.calls,[[{email:'a@example.com'}],[{email:'a@example.com',otp:'123456',password:'newpassword1'}]]);
+ assert.deepEqual(await createAuthSession({loadClient:async()=>f.client}).requestPasswordReset('a@example.com'),{ok:false,error:'disabled'});
+ const html=readFileSync(new URL('../account.html',import.meta.url),'utf8');
+ assert.match(html,/<form id="reset-request">/);assert.match(html,/<form id="reset" hidden>/);
+ assert.match(html,/id="reset"[\s\S]*autocomplete="new-password"/);
+ const {authMessage}=await import('../src/auth-session.mjs');assert.match(authMessage('reset_sent'),/登録/);assert.match(authMessage('reset_done'),/ \/ /);
+});

@@ -37,6 +37,19 @@ export function createAuthSession({enabled=AUTH_ENABLED,loadClient=loadSdk}={}){
    if(!email.test(em))return invalid;
    return run(c=>c.emailOtp.sendVerificationOtp({email:em,type:'email-verification'}));
   },
+  requestPasswordReset:async e=>{
+   const em=norm(e);
+   if(!enabled)return {ok:false,error:'disabled'};
+   if(!email.test(em))return invalid;
+   const r=await run(c=>c.forgetPassword.emailOtp({email:em}));
+   return r.ok||r.error==='invalid'?{ok:true}:r;
+  },
+  resetPassword:async(e,otp,password)=>{
+   const em=norm(e);
+   if(!enabled)return {ok:false,error:'disabled'};
+   if(!email.test(em)||!/^\d{6}$/.test(String(otp))||!validPw(password))return invalid;
+   return run(c=>c.emailOtp.resetPassword({email:em,otp:String(otp),password}));
+  },
   signIn:async(e,password)=>{
    const em=norm(e);
    if(!enabled)return {ok:false,error:'disabled'};
@@ -60,6 +73,8 @@ const messages={
  disabled:'準備中です / Not available yet.',
  code_sent:'確認コードを送信しました（届くまで数分かかる場合があります） / Code sent (may take a few minutes).',
  verified:'メールを確認しました。ログインしてください / Email verified. Please sign in.',
- signed_out:'ログアウトしました / Signed out.'
+ signed_out:'ログアウトしました / Signed out.',
+ reset_sent:'登録済みのメールであれば確認コードを送信しました / If the email is registered, a code has been sent.',
+ reset_done:'パスワードを再設定しました。ログインしてください / Password updated. Please sign in.'
 };
 export const authMessage=code=>Object.hasOwn(messages,code)?messages[code]:messages.unavailable;
