@@ -1,0 +1,12 @@
+{
+  "name": "swfuji-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:auth": "esbuild src/auth-entry.mjs --bundle --format=esm --target=es2020 --minify --legal-comments=eof --outfile=src/vendor/neon-auth.mjs"
+  },
+  "devDependencies": {
+    "@neon/neon-js": "0.10.2",
+    "esbuild": "0.28.2"
+  }
+}
