@@ -1,27 +1,31 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ふじしTrip | Account</title><style>
-*{box-sizing:border-box}body{margin:0;background:#eef6fa;color:#143b55;font:16px system-ui,sans-serif}main{max-width:540px;margin:32px auto;padding:20px}section{background:white;margin-top:16px;border:1px solid #d8e9f1;border-radius:18px;padding:24px}a{color:#0874b6}label,button{display:block;margin:12px 0}button{width:100%;padding:12px;border:1px solid #c6deea;border-radius:10px;font:inherit}button:disabled{background:#edf2f5;color:#526779}nav{display:grid;gap:12px}p{line-height:1.7}
-</style></head><body><main><a href="./index.html">ふじしTrip</a><h1>アカウント / Account</h1><section><p role="status">開発中：現在はログイン・登録できません。個人情報は入力しないでください。<br>Preview only. Sign-in and registration are not available yet.</p><button disabled>メールでログイン / Sign in with email</button><button disabled>Googleでログイン / Sign in with Google</button><button disabled>新規登録 / Create account</button><button disabled>パスワード再設定 / Reset password</button><h2>利用者区分 / Account types</h2><nav><a href="./growth.html?role=traveler">旅行者 / Traveler — Demo</a><a href="./growth.html?role=merchant">事業者 / Operator — Demo</a><a href="./growth.html?role=guides">ホスト / Host — Demo</a><a href="./growth.html?role=system-admin">システム管理者 / Administrator — Demo</a></nav><p>事業者・ホストは承認制を予定しています。管理者権限は自己登録できません。</p></section><section id="my-page" aria-labelledby="my-page-title"><h2 id="my-page-title">マイページ / My page</h2><form id="sign-in" hidden autocomplete="on"><label>メール / Email <input type="email" name="email" autocomplete="username" required maxlength="254"></label><label>パスワード / Password <input type="password" name="password" autocomplete="current-password" required minlength="8" maxlength="128"></label><button type="submit">ログイン / Sign in</button><p id="sign-in-status" role="status"></p></form><button type="button" id="sign-out" hidden>ログアウト / Sign out</button><div id="my-bookings-ja" lang="ja"></div><div id="my-bookings-en" lang="en"></div></section></main><script type="module">
-import {ACCOUNT_API_ENABLED,createAccountClient} from './src/account-client.mjs';
-import {AUTH_ENABLED,createAuthSession} from './src/auth-session.mjs';
-import {renderBookings,errorMessage} from './src/my-bookings.mjs';
-const live=ACCOUNT_API_ENABLED&&AUTH_ENABLED;
+*{box-sizing:border-box}body{margin:0;background:#eef6fa;color:#143b55;font:16px system-ui,sans-serif}main{max-width:540px;margin:32px auto;padding:20px}section{background:white;margin-top:16px;border:1px solid #d8e9f1;border-radius:18px;padding:24px}a{color:#0874b6}label,button{display:block;margin:12px 0}button{width:100%;padding:12px;border:1px solid #c6deea;border-radius:10px;font:inherit}button:disabled{background:#edf2f5;color:#526779}nav{display:grid;gap:12px}p{line-height:1.7}input{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;font-size:16px;border:1px solid #c6deea;border-radius:10px}details{margin:12px 0}summary{cursor:pointer;padding:8px 0;font-weight:600}[role=status]:empty{display:none}@media(max-width:480px){main{margin:0;padding:12px}section{padding:16px;border-radius:12px}}
+</style></head><body><main><a href="./index.html">ふじしTrip</a><h1>アカウント / Account</h1><section id="preview"><p role="status">開発中：現在はログイン・登録できません。個人情報は入力しないでください。<br>Preview only. Sign-in and registration are not available yet.</p><button disabled>メールでログイン / Sign in with email</button><button disabled>Googleでログイン / Sign in with Google</button><button disabled>新規登録 / Create account</button><button disabled>パスワード再設定 / Reset password</button><h2>利用者区分 / Account types</h2><nav><a href="./growth.html?role=traveler">旅行者 / Traveler — Demo</a><a href="./growth.html?role=merchant">事業者 / Operator — Demo</a><a href="./growth.html?role=guides">ホスト / Host — Demo</a><a href="./growth.html?role=system-admin">システム管理者 / Administrator — Demo</a></nav><p>事業者・ホストは承認制を予定しています。管理者権限は自己登録できません。</p></section><section id="my-page" aria-labelledby="my-page-title"><h2 id="my-page-title">マイページ / My page</h2><div id="auth" hidden><p id="auth-status" role="status" aria-live="polite"></p>
+<div id="signed-out"><form id="sign-in"><h3>ログイン / Sign in</h3><label>メール / Email<input type="email" name="email" autocomplete="username" required maxlength="254"></label><label>パスワード / Password<input type="password" name="password" autocomplete="current-password" required minlength="8" maxlength="128"></label><button type="submit">ログイン / Sign in</button></form>
+<details id="sign-up-panel"><summary>新規登録 / Create account</summary><form id="sign-up"><label>表示名 / Display name<input name="name" autocomplete="nickname" required maxlength="80"></label><label>メール / Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label><label>パスワード（8文字以上） / Password (8+ chars)<input type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="128"></label><button type="submit">登録 / Create account</button></form></details>
+<form id="verify" hidden><h3>メール確認 / Verify email</h3><p>メールに届いた6桁のコードを入力してください。<br>Enter the 6-digit code sent to your email.</p><label>メール / Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label><label>確認コード / Code<input name="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required maxlength="6"></label><button type="submit">確認 / Verify</button><button type="button" id="resend">コードを再送 / Resend code</button></form></div>
+<div id="signed-in" hidden><p>ログイン中 / Signed in</p><button type="button" id="sign-out">ログアウト / Sign out</button></div></div><div id="my-bookings-ja" lang="ja"></div><div id="my-bookings-en" lang="en"></div></section></main><script type="module">
+import {createAccountClient} from './src/account-client.mjs';
+import {createAuthSession,liveOn,authMessage} from './src/auth-session.mjs';
+import {renderBookings} from './src/my-bookings.mjs';
+const live=liveOn(location.origin);
 const auth=createAuthSession({enabled:live});
 const api=createAccountClient({enabled:live,getToken:auth.getToken});
 const $=id=>document.getElementById(id);
+const say=code=>{$('auth-status').textContent=code?authMessage(code):'';};
 const show=async()=>{
+ $('preview').hidden=live;$('auth').hidden=!live;
  const signedIn=live&&!!(await auth.getToken());
- $('sign-in').hidden=!live||signedIn;$('sign-out').hidden=!signedIn;
+ $('signed-out').hidden=signedIn;$('signed-in').hidden=!signedIn;
  const result=live?await api.listBookings():{ok:false,error:'disabled'};
  for(const l of ['ja','en'])$('my-bookings-'+l).innerHTML=renderBookings(result,l);
 };
-$('sign-in').addEventListener('submit',async e=>{
- e.preventDefault();const f=new FormData(e.target);
- const r=await auth.signIn(f.get('email'),f.get('password'));e.target.reset();
- if(r.ok)await api.register();
- $('sign-in-status').textContent=r.ok?'':(r.error==='invalid_credentials'?'メールまたはパスワードが違います / Wrong email or password':errorMessage(r.error==='unverified'?'forbidden':'unavailable','ja'));
- await show();
-});
-$('sign-out').addEventListener('click',async()=>{await auth.signOut();await show();});
+const form=(id,fn)=>$(id).addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);for(const b of e.target.querySelectorAll('button'))b.disabled=true;try{await fn(f,e.target);}finally{for(const b of e.target.querySelectorAll('button'))b.disabled=false;}});
+form('sign-in',async(f,el)=>{const r=await auth.signIn(f.get('email'),f.get('password'));el.reset();if(r.ok)await api.register();say(r.ok?'':r.error);await show();});
+form('sign-up',async(f,el)=>{const em=f.get('email');const r=await auth.signUp(em,f.get('password'),f.get('name'));el.reset();if(r.ok){$('verify').hidden=false;$('verify').email.value=em;$('sign-up-panel').open=false;}say(r.ok?'code_sent':r.error);});
+form('verify',async(f,el)=>{const r=await auth.verifyEmail(f.get('email'),f.get('otp'));if(r.ok){el.hidden=true;el.reset();}say(r.ok?'verified':r.error);});
+$('resend').addEventListener('click',async()=>{const r=await auth.resendVerification($('verify').email.value);say(r.ok?'code_sent':r.error);});
+$('sign-out').addEventListener('click',async()=>{await auth.signOut();say('signed_out');await show();});
 await show();
 </script></body></html>
