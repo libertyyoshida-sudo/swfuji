@@ -18,12 +18,12 @@ test('world routes are stable and preserve all Japan municipalities/prefectures'
 test('deep destinations represent real places as map search ideas not tour promises',()=>{
  for(const code of ['BD','ID','MY','GH','MA','KE','RW','ZA','BR','AR','CO','PE','CL','UY']){
  const places=countryIdeas(code);assert.ok(places.length>0,code);
- for(const p of places){const a=worldArea(p.id);assert.ok(a);assert.equal(a.contentLevel,'search_only');assert.equal(resolveArea(p.id),p.id);assert.ok(a.en.length>2);assert.ok(getAreaSpots(p.id).length===3);}
+ for(const p of places){const a=worldArea(p.id);assert.ok(a);assert.equal(a.contentLevel,'search_only');assert.equal(resolveArea(p.id),p.id);assert.ok(a.en.length>2);assert.ok(getAreaSpots(p.id).length===(['BD','ID','MY','MM','LK','PH'].includes(code)?4:3));}
  }
  assert.ok(countryIdeas('BD').some(p=>p.en==='Sreemangal'));
 });
-test('all countries generate 3 safe search candidates with localized text and map scope',()=>{
- for(const c of countries){for(const lang of ['ja','en','ko','zh-CN','zh-TW']){const id=worldAreaId(c.code),spots=worldSearchSpots(id,lang);assert.equal(spots.length,3,c.code);for(const s of spots){assert.equal(s.area,id);assert.ok(s.mapQuery.includes(c.en),c.code);assert.equal(s.bookingStatus,'not_connected');assert.equal(s.verified,false);assert.equal(s.isSearchIdea,true);}assert.ok(spots.some(s=>s.indoor));}}
+test('all countries generate safe search candidates with localized text and map scope',()=>{
+ for(const c of countries){for(const lang of ['ja','en','ko','zh-CN','zh-TW']){const id=worldAreaId(c.code),spots=worldSearchSpots(id,lang);assert.equal(spots.length,['BD','ID','MY','MM','LK','PH'].includes(c.code)?4:3,c.code);for(const s of spots){assert.equal(s.area,id);assert.ok(s.mapQuery.includes(c.en),c.code);assert.equal(s.bookingStatus,'not_connected');assert.equal(s.verified,false);assert.equal(s.isSearchIdea,true);}assert.ok(spots.some(s=>s.indoor));}}
 });
 test('rainy world search plan avoids outdoors',()=>{const s=getAreaSpots('world-bd-sylhet');const plan=makePlan(s,[],{interests:['nature'],weather:'rainy',duration:'half',party:'solo',travelMode:'walking'});assert.ok(plan.stops.length);assert.ok(plan.stops.every(x=>s.find(v=>v.id===x.spotId).indoor))});
 test('front end includes country chooser and overseas-deep-area choices',()=>{const h=readFileSync(new URL('../index.html',import.meta.url),'utf8');for(const k of ['id="world-country-pick"','function worldChooser()','worldAreaId(','isWorldArea(','worldSearchSpots(','data-world-search','data-world-japan','countryIdeas('])assert.ok(h.includes(k),k);const m=h.match(/<script type="module">([\s\S]*?)<\/script>/);const z=spawnSync(process.execPath,['--check','--input-type=module'],{input:m?.[1]||'',encoding:'utf8'});assert.equal(z.status,0,z.stderr)});
