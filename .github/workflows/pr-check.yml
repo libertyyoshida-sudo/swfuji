@@ -13,3 +13,8 @@ jobs:
         run: TZ=UTC node --test tests/*.test.mjs
       - name: Run all MVP tests (Asia/Tokyo)
         run: TZ=Asia/Tokyo node --test tests/*.test.mjs
+      - name: Vendored Neon Auth SDK matches pinned build
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run -s build:auth
+          git diff --exit-code -- src/vendor/neon-auth.mjs
