@@ -1,3 +1,4 @@
+import {isWorldArea,worldArea,worldSearchSpots} from './world.mjs';
 import {prefectureArea,isPrefectureArea,genericPrefectureSpots} from './prefectures.mjs';
 // Multi-region MVP editorial catalog (2026-11). All locations are candidate recommendations,
 // NOT contracted experiences; booking/price/availability are unverified. Use official source links.
@@ -124,10 +125,10 @@ entry('nagaizumi','ayutsubo','鮎壺の滝','🌊','nature',["nature","photo"],f
 entry('nagaizumi','buffet','ベルナール・ビュフェ美術館','🎨','history',["art","history","indoor"],true,75,'美術館で絵画を鑑賞する屋内の過ごし方。','ベルナール・ビュフェ美術館 静岡県駿東郡長泉町','https://www.buffet-museum.jp/','営業日・企画展・料金・交通を事前確認。'),
 entry('nagaizumi','parks','長泉町の散策と水辺','🌳','nature',["nature","photo"],false,50,'滝の周辺や緑地の風景を歩く。','長泉町 鮎壺周辺 静岡県駿東郡長泉町','https://www.town.nagaizumi.lg.jp/','歩行ルートや安全・開放状況を事前に確認。')
 ];
-export const areaById=id=>areas.find(a=>a.id===id)||(isPrefectureArea(id)?prefectureArea(id.slice(5)):null)||areas[0];
+export const areaById=id=>areas.find(a=>a.id===id)||(isPrefectureArea(id)?prefectureArea(id.slice(5)):null)||worldArea(id)||areas[0];
 export const prefectureGroups=()=>[...new Set(areas.map(a=>a.prefecture||'静岡県'))].map(prefecture=>({prefecture,items:areas.filter(a=>(a.prefecture||'静岡県')===prefecture)}));
-export function resolveArea(id){return (areas.some(a=>a.id===id)||isPrefectureArea(id))?id:'fuji'}
-export function getAreaSpots(id,fujiSpots=[]){const region=resolveArea(id);return region==='fuji'?[...fujiSpots]:isPrefectureArea(region)?genericPrefectureSpots(region):regionSpots.filter(s=>s.area===region)}
+export function resolveArea(id){return (areas.some(a=>a.id===id)||isPrefectureArea(id)||isWorldArea(id))?id:'fuji'}
+export function getAreaSpots(id,fujiSpots=[]){const region=resolveArea(id);return region==='fuji'?[...fujiSpots]:isPrefectureArea(region)?genericPrefectureSpots(region):isWorldArea(region)?worldSearchSpots(region):regionSpots.filter(s=>s.area===region)}
 export const areaLabel=(area,locale)=>({ja:area.name,en:area.en,ko:area.ko,'zh-CN':area.zhCN,'zh-TW':area.zhTW}[locale]||area.en);
-export const areaSearch=(area,keyword)=>[keyword,area.name,area.prefecture||'静岡県'].filter(Boolean).join(' ');
+export const areaSearch=(area,keyword)=>isWorldArea(area.id)?[keyword,area.en,area.countryEn].filter(Boolean).join(' '):[keyword,area.name,area.prefecture||'静岡県'].filter(Boolean).join(' ');
 export function areaLink(areaId,locale='ja'){const p=new URLSearchParams({area:resolveArea(areaId),lang:locale});return '?'+p.toString()}
