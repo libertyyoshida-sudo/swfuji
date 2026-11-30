@@ -11,3 +11,6 @@ test('six Asian countries have distinct local search ideas',()=>{
  }
 });
 test('Asian language choices exist',()=>{for(const l of ['bn','id','ms','my','si','ta','fil'])assert.ok(supportedLocales.includes(l));});
+
+import {resolveLocale,translateText} from '../src/i18n.mjs';
+test('new languages survive locale resolution and translate navigation',()=>{for(const l of ['bn','id','ms','my','si','ta','fil']){assert.equal(resolveLocale(l),l);assert.notEqual(translateText('ホーム',l),'ホーム');}});
