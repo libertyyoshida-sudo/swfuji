@@ -10,7 +10,7 @@
 <div id="signed-in" hidden><p>ログイン中 / Signed in</p><button type="button" id="sign-out">ログアウト / Sign out</button></div></div><div id="my-bookings-ja" lang="ja"></div><div id="my-bookings-en" lang="en"></div></section></main><script type="module">
 import {createAccountClient} from './src/account-client.mjs';
 import {createAuthSession,liveOn,authMessage} from './src/auth-session.mjs';
-import {renderBookings} from './src/my-bookings.mjs';
+import {renderBookings,errorMessage} from './src/my-bookings.mjs';
 const live=liveOn(location.origin);
 const auth=createAuthSession({enabled:live});
 const api=createAccountClient({enabled:live,getToken:auth.getToken});
@@ -20,7 +20,8 @@ const show=async()=>{
  $('preview').hidden=live;$('auth').hidden=!live;
  const signedIn=live&&!!(await auth.getToken());
  $('signed-out').hidden=signedIn;$('signed-in').hidden=!signedIn;
- const result=live?await api.listBookings():{ok:false,error:'disabled'};
+ let result={ok:false,error:live?'signed_out':'disabled'};
+ if(signedIn){const reg=await api.register();result=reg.ok?await api.listBookings():reg;}
  for(const l of ['ja','en'])$('my-bookings-'+l).innerHTML=renderBookings(result,l);
 };
 const form=(id,fn)=>$(id).addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);for(const b of e.target.querySelectorAll('button'))b.disabled=true;try{await fn(f,e.target);}finally{for(const b of e.target.querySelectorAll('button'))b.disabled=false;}});
@@ -31,5 +32,12 @@ form('reset-request',async(f,el)=>{const em=f.get('email');const r=await auth.re
 form('reset',async(f,el)=>{const r=await auth.resetPassword(f.get('email'),f.get('otp'),f.get('password'));if(r.ok){el.hidden=true;el.reset();}else el.password.value='';say(r.ok?'reset_done':r.error);});
 $('resend').addEventListener('click',async()=>{const r=await auth.resendVerification($('verify').email.value);say(r.ok?'code_sent':r.error);});
 $('sign-out').addEventListener('click',async()=>{await auth.signOut();say('signed_out');await show();});
+$('my-page').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-cancel]');if(!b||!live)return;
+ if(!confirm('この申請を取り消しますか？ / Cancel this request?'))return;
+ b.disabled=true;const r=await api.cancelBooking(b.dataset.cancel);
+ $('auth-status').textContent=r.ok?'取り消しました / Cancelled.':errorMessage(r.error,'ja')+' / '+errorMessage(r.error,'en');
+ await show();
+});
 await show();
 </script></body></html>
