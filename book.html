@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ふじしTrip | Find & request</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eef6fa;color:#143b55;font:16px system-ui,sans-serif}main{max-width:720px;margin:32px auto;padding:20px}section,form{background:white;margin-top:16px;border:1px solid #d8e9f1;border-radius:18px;padding:20px}a{color:#0874b6}
+label{display:block;margin:10px 0}select,input{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;font-size:16px;border:1px solid #c6deea;border-radius:10px;background:white}
+button{padding:12px 16px;border:1px solid #c6deea;border-radius:10px;font:inherit;background:#f4fafd;color:#143b55;min-height:44px}button[type=submit],#send{background:#0874b6;color:white;border-color:#0874b6}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row button{flex:1 1 200px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.results{list-style:none;padding:0;margin:0}.results li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px 0;border-top:1px solid #e3eef4}.results li strong{flex:1 1 100%}.results li span{flex:1 1 200px;color:#3d5a6e}.results li.selected{background:#eaf5fb}
+[role=status]:empty{display:none}[role=status]{background:#fff7e0;border-radius:10px;padding:10px 12px}p{line-height:1.7}
+@media(max-width:560px){main{margin:0;padding:12px}section,form{padding:14px;border-radius:12px}.grid{grid-template-columns:1fr}}
+</style></head><body><main><a href="./index.html">ふじしTrip</a> · <a href="./account.html#my-page">マイページ / My page</a>
+<h1>体験・ホストを探す / Find experiences &amp; hosts</h1>
+<label>表示言語 / Language<select id="lang"><option value="ja">日本語</option><option value="en">English</option></select></label>
+<p id="notice" role="status"></p>
+<form id="filters"><div class="grid">
+<label>地域 / Area<select name="region" required><option value="fuji">fuji</option></select></label>
+<label>体験の種類 / Experience type<select name="category"><option value="">すべて / All</option><option value="experience">文化・観光 / Culture &amp; sightseeing</option><option value="sport">スポーツ / Sport</option></select></label>
+<label>スポーツ（任意） / Sport (optional)<select name="sport"><option value="">指定なし / Any</option></select></label>
+<label>ホストの言語 / Host language<select name="language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option><option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option></select></label>
+</div><div class="row"><button type="submit" value="services">体験を検索 / Search experiences</button><button type="submit" value="hosts">ホストを検索 / Search hosts</button></div></form>
+<section aria-labelledby="svc-h"><h2 id="svc-h">体験 / Experiences</h2><div id="services-out"></div></section>
+<section aria-labelledby="host-h"><h2 id="host-h">ホスト / Hosts</h2><div id="hosts-out"></div></section>
+<section id="request" aria-labelledby="req-h"><h2 id="req-h">予約申請 / Booking request</h2>
+<p>体験のみ・ホストのみ・体験＋ホストの組合せで申請できます。申請は予約の確定ではありません。<br>Request an experience, a host, or both. A request is not a confirmed booking.</p>
+<p id="selection"></p>
+<label>人数 / Guests<input id="guests" type="number" inputmode="numeric" min="1" max="20" value="1" required></label>
+<div class="row"><button type="button" id="send">申請する / Send request</button><button type="button" id="clear">選択を解除 / Clear</button></div>
+<p id="msg" role="status" aria-live="polite"></p>
+<p><a href="./account.html#my-page">申請履歴・取消はマイページへ / History &amp; cancellation on My page</a></p></section>
+</main><script type="module">
+import {createAccountClient} from './src/account-client.mjs';
+import {createAuthSession,liveOn,DEV_ORIGIN} from './src/auth-session.mjs';
+import {requestMode,buildRequest,newIdempotencyKey,renderServices,renderHosts,formatSlot,flowMessage} from './src/booking-flow.mjs';
+const live=liveOn(location.origin);
+const auth=createAuthSession({enabled:live});
+const api=createAccountClient({enabled:live,getToken:auth.getToken});
+const $=id=>document.getElementById(id);
+let lang=(navigator.language||'').toLowerCase().startsWith('ja')?'ja':'en';
+let services=[],hosts=[],sel={service:null,host:null},key=newIdempotencyKey();
+$('lang').value=lang;document.documentElement.lang=lang;
+const say=code=>{$('msg').textContent=code?flowMessage(code,lang):'';};
+const modeText={ja:{service:'体験のみ',host:'ホストのみ',combination:'体験＋ホスト'},en:{service:'Experience only',host:'Host only',combination:'Experience + host'}};
+const draw=()=>{
+ $('services-out').innerHTML=renderServices(services,lang);
+ $('hosts-out').innerHTML=renderHosts(hosts,{service:sel.service,lang});
+ for(const li of document.querySelectorAll('[data-service],[data-host]'))li.closest('li').classList.toggle('selected',li.dataset.service===sel.service?.service_slot_id||li.dataset.host===sel.host?.host_slot_id);
+ const m=requestMode(sel.service,sel.host);
+ $('selection').textContent=m?modeText[lang][m]+': '+[sel.service&&sel.service.title+' ('+formatSlot(sel.service,lang)+')',sel.host&&sel.host.public_name+' ('+formatSlot(sel.host,lang)+')'].filter(Boolean).join(' + '):flowMessage('select',lang);
+};
+const select=(k,v)=>{sel[k]=sel[k]===v?null:v;key=newIdempotencyKey();say('');draw();};
+$('lang').addEventListener('change',e=>{lang=e.target.value;document.documentElement.lang=lang;draw();});
+$('filters').addEventListener('submit',async e=>{
+ e.preventDefault();const f=new FormData(e.target),kind=e.submitter?.value;
+ const r=kind==='hosts'?await api.searchHosts({region:f.get('region'),language:f.get('language'),sport:f.get('sport')}):await api.searchServices({region:f.get('region'),category:f.get('category'),sport:f.get('sport')});
+ if(!r.ok){say(r.error);return;}
+ if(kind==='hosts')hosts=r.matches;else services=r.services;
+ say('');draw();
+});
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-service]'),h=e.target.closest('[data-host]');
+ if(s)select('service',services.find(x=>x.service_slot_id===s.dataset.service)||null);
+ if(h)select('host',hosts.find(x=>x.host_slot_id===h.dataset.host)||null);
+});
+$('clear').addEventListener('click',()=>{sel={service:null,host:null};key=newIdempotencyKey();say('');draw();});
+$('send').addEventListener('click',async()=>{
+ if(!requestMode(sel.service,sel.host)){say('select');return;}
+ const body=buildRequest({...sel,guests:Number($('guests').value)});
+ if(!body){say('invalid');return;}
+ $('send').disabled=true;
+ try{
+  const r=await api.requestBooking(body,key);
+  if(r.ok){say(r.booking?.replayed?'replayed':'requested');sel={service:null,host:null};key=newIdempotencyKey();draw();}
+  else say(r.error);
+ }finally{$('send').disabled=false;}
+});
+const notice=async()=>{
+ if(!live){$('notice').textContent=flowMessage('disabled',lang);for(const el of document.querySelectorAll('form button,#send'))el.disabled=true;return;}
+ if(!(await auth.getToken()))$('notice').textContent=flowMessage('signed_out',lang);
+ try{
+  const [rg,sp]=await Promise.all(['/v1/regions?limit=100','/v1/sports?limit=100'].map(p=>fetch(DEV_ORIGIN+p,{credentials:'omit'}).then(r=>r.ok?r.json():{items:[]})));
+  const region=document.querySelector('[name=region]'),sport=document.querySelector('[name=sport]');
+  for(const x of rg.items||[]){if(x.external_id==='fuji')continue;const o=new Option(x.name+' ('+x.external_id+')',x.external_id);region.add(o);}
+  for(const x of sp.items||[]){sport.add(new Option(x.name,x.code));}
+ }catch{}
+};
+draw();await notice();
+</script></body></html>
