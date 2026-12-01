@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ふじしTrip | Partner console</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eef6fa;color:#143b55;font:16px system-ui,sans-serif}main{max-width:760px;margin:32px auto;padding:20px}section,form{background:white;margin-top:16px;border:1px solid #d8e9f1;border-radius:18px;padding:20px}a{color:#0874b6}
+label{display:block;margin:10px 0}select,input,textarea{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;font-size:16px;border:1px solid #c6deea;border-radius:10px;background:white}textarea{min-height:80px}
+fieldset{border:1px solid #d8e9f1;border-radius:10px;margin:10px 0}fieldset label{display:inline-flex;gap:6px;align-items:center;margin:4px 12px 4px 0}fieldset input{width:auto;margin:0}
+button{padding:12px 16px;border:1px solid #c6deea;border-radius:10px;font:inherit;background:#f4fafd;color:#143b55;min-height:44px;margin:4px 6px 4px 0}button[type=submit]{background:#0874b6;color:white;border-color:#0874b6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.results{list-style:none;padding:0;margin:0}.results li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:12px 0;border-top:1px solid #e3eef4}.results li strong{flex:1 1 100%}.results li span{flex:1 1 100%;color:#3d5a6e}.party{font-size:14px;color:#3d5a6e}
+[role=status]:empty{display:none}[role=status]{background:#fff7e0;border-radius:10px;padding:10px 12px}p{line-height:1.7}.hint{font-size:14px;color:#3d5a6e}[hidden]{display:none}
+@media(max-width:560px){main{margin:0;padding:12px}section,form{padding:14px;border-radius:12px}.grid{grid-template-columns:1fr}}
+</style></head><body><main><a href="./growth.html?role=merchant">Growth Studio</a> · <a href="./account.html#my-page">マイページ / My page</a>
+<h1>事業者・ホスト管理 / Partner console</h1>
+<p class="hint">開発環境のデモです。合成データのみを扱い、実予約・決済は行いません。日時はすべて日本時間（JST）です。<br>Development demo with synthetic data only; no real bookings or payments. All times are Japan time (JST).</p>
+<label>表示言語 / Language<select id="lang"><option value="ja">日本語</option><option value="en">English</option></select></label>
+<p id="msg" role="status" aria-live="polite"></p>
+<section aria-labelledby="st-h"><h2 id="st-h">登録状況 / Status</h2><ul id="status" class="results"></ul><button type="button" id="reload">再読み込み / Reload</button></section>
+<form id="op-apply"><h2>事業者として申請 / Apply as operator</h2><label>事業者名 / Organization name<input name="name" maxlength="120" required></label><button type="submit">申請 / Apply</button></form>
+<form id="host-apply"><h2>ホストとして申請・更新 / Apply or update as host</h2>
+<label>公開名 / Public name（承認後は変更不可 / fixed after approval）<input name="publicName" maxlength="120" required></label>
+<label>地域 / Areas<select name="regions" multiple size="4" required></select></label>
+<fieldset><legend>対応言語 / Languages</legend><div class="langs" data-name="languages"></div></fieldset>
+<label>スポーツ（任意） / Sports (optional)<select name="sports" multiple size="4"></select></label>
+<button type="submit">送信 / Submit</button></form>
+<section id="operator" hidden aria-labelledby="op-h"><h2 id="op-h">サービス管理 / Services</h2>
+<label>事業者 / Organization<select id="org"></select></label><div id="services"></div>
+<form id="svc-form"><h3 id="svc-form-h">サービスを追加 / Add service</h3><input type="hidden" name="svcId">
+<div class="grid"><label>地域 / Area<select name="region" required></select></label>
+<label>種類 / Type<select name="category"><option value="experience">文化・観光 / Culture &amp; sightseeing</option><option value="sport">スポーツ / Sport</option></select></label></div>
+<label>名称 / Title<input name="title" maxlength="200" required></label>
+<label>スポーツ / Sport<select name="sport"><option value="">なし / None</option></select></label>
+<label>説明 / Description<textarea name="description" maxlength="2000"></textarea></label>
+<label>安全上の注意（公開に必須） / Safety notes (required to publish)<textarea name="safetyNotes" maxlength="2000"></textarea></label>
+<fieldset><legend>対応言語 / Languages</legend><div class="langs" data-name="languages"></div></fieldset>
+<button type="submit">保存 / Save</button><button type="button" id="svc-new">新規入力 / New</button></form>
+<section id="slots" hidden><h3>枠 / Slots: <span id="slots-title"></span></h3><div id="slot-list"></div>
+<form id="slot-form"><div class="grid"><label>開始 JST / Start<input name="start" type="datetime-local" required></label><label>終了 JST / End<input name="end" type="datetime-local" required></label></div>
+<label>定員 / Capacity<input name="capacity" type="number" inputmode="numeric" min="1" max="1000" value="10" required></label><button type="submit">枠を追加 / Add slot</button></form></section></section>
+<section id="host" hidden aria-labelledby="host-h"><h2 id="host-h">対応可能日時 / Host availability</h2><div id="host-slots"></div>
+<form id="host-slot-form"><div class="grid"><label>開始 JST / Start<input name="start" type="datetime-local" required></label><label>終了 JST / End<input name="end" type="datetime-local" required></label></div><button type="submit">追加 / Add</button></form></section>
+<section aria-labelledby="rq-h"><h2 id="rq-h">予約申請の承認・拒否 / Booking requests</h2><p class="hint">組合せ予約は事業者とホストの双方が承認した時点で確定します。<br>A combined request is confirmed only after both the operator and the host accept.</p><div id="requests"></div></section>
+</main><script type="module">
+import {createAuthSession,liveOn,DEV_ORIGIN} from './src/auth-session.mjs';
+import {createPartnerClient} from './src/partner-client.mjs';
+import {toJstIso,statusLabel,renderRequests,renderServices,renderSlots,renderHostSlots,partnerMessage} from './src/partner-view.mjs';
+const live=liveOn(location.origin);
+const auth=createAuthSession({enabled:live});
+const api=createPartnerClient({enabled:live,getToken:auth.getToken});
+const $=id=>document.getElementById(id);
+let lang=(navigator.language||'').toLowerCase().startsWith('ja')?'ja':'en';
+let me=null,services=[],slots=[],hostSlots=[],requests=[],current=null;
+$('lang').value=lang;document.documentElement.lang=lang;
+const say=code=>{$('msg').textContent=code?partnerMessage(code,lang):'';};
+const LANGS=[['en','English'],['ja','日本語'],['zh','中文'],['ko','한국어'],['es','Español'],['fr','Français']];
+for(const box of document.querySelectorAll('.langs'))for(const [v,t] of LANGS){const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.name='languages';i.value=v;l.append(i,' '+t);box.append(l);}
+const checked=form=>[...form.querySelectorAll('input[name=languages]:checked')].map(i=>i.value);
+const picked=sel=>[...sel.selectedOptions].map(o=>o.value);
+const draw=()=>{
+ const st=$('status');st.replaceChildren();
+ const row=t=>{const li=document.createElement('li');li.textContent=t;st.append(li);};
+ if(me){row((lang==='ja'?'権限: ':'Roles: ')+(me.roles.join(', ')||'-'));
+  for(const o of me.organizations)row((lang==='ja'?'事業者: ':'Organization: ')+o.name+' — '+statusLabel(o.status,lang));
+  if(me.host)row((lang==='ja'?'ホスト: ':'Host: ')+me.host.publicName+' — '+statusLabel(me.host.status,lang));}
+ const orgs=(me?.organizations||[]).filter(o=>o.status==='approved');
+ $('operator').hidden=!(orgs.length&&me.roles.includes('operator'));$('host').hidden=!(me?.host?.status==='approved'&&me.roles.includes('host'));
+ const sel=$('org'),keep=sel.value;sel.replaceChildren(...orgs.map(o=>new Option(o.name,o.id)));if(orgs.some(o=>o.id===keep))sel.value=keep;
+ $('services').innerHTML=renderServices(services,lang);$('slot-list').innerHTML=renderSlots(slots,lang);
+ $('host-slots').innerHTML=renderHostSlots(hostSlots,lang);$('requests').innerHTML=renderRequests(requests,lang);
+ $('slots').hidden=!current;$('slots-title').textContent=current?.title||'';
+};
+const run=async(promise,ok)=>{const r=await promise;if(!r.ok){say(r.error);return null;}if(ok!==false)say('saved');return r.data;};
+const loadServices=async()=>{const org=$('org').value;services=org?((await api.listServices(org)).data?.services||[]):[];};
+const loadSlots=async()=>{slots=current?((await api.listSlots(current.id)).data?.slots||[]):[];};
+const refresh=async()=>{
+ const r=await api.me();if(!r.ok){say(r.error);me=null;draw();return;}
+ me=r.data;draw();
+ const tasks=[api.listRequests().then(x=>{requests=x.data?.requests||[];})];
+ if(!$('operator').hidden)tasks.push(loadServices().then(loadSlots));
+ if(!$('host').hidden)tasks.push(api.listHostSlots().then(x=>{hostSlots=x.data?.slots||[];}));
+ await Promise.all(tasks);draw();
+};
+$('lang').addEventListener('change',e=>{lang=e.target.value;document.documentElement.lang=lang;draw();});
+$('reload').addEventListener('click',()=>{say('');refresh();});
+$('org').addEventListener('change',async()=>{current=null;slots=[];await loadServices();draw();});
+$('op-apply').addEventListener('submit',async e=>{e.preventDefault();if(await run(api.applyOperator(new FormData(e.target).get('name'))))e.target.reset();refresh();});
+$('host-apply').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+ await run(api.applyHost({publicName:f.publicName.value,regions:picked(f.regions),languages:checked(f),sports:picked(f.sports)}));refresh();});
+const svcForm=$('svc-form');
+const F=n=>svcForm.elements.namedItem(n);
+const fillService=s=>{svcForm.reset();F('svcId').value=s?.id||'';for(const k of ['region','title','category','description','safetyNotes'])if(s)F(k).value=s[k]??'';F('sport').value=s?.sport||'';
+ for(const i of svcForm.querySelectorAll('input[name=languages]'))i.checked=!!s?.languages?.includes(i.value);$('svc-form-h').textContent=s?(lang==='ja'?'サービスを編集':'Edit service'):(lang==='ja'?'サービスを追加':'Add service');};
+$('svc-new').addEventListener('click',()=>fillService(null));
+svcForm.addEventListener('submit',async e=>{e.preventDefault();
+ const body={region:F('region').value,title:F('title').value,category:F('category').value,sport:F('sport').value||null,description:F('description').value,safetyNotes:F('safetyNotes').value,languages:checked(svcForm)};
+ const d=await run(api.saveService($('org').value,F('svcId').value||null,body));if(d){fillService(d);await loadServices();draw();}});
+$('slot-form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;const s=toJstIso(f.start.value),t=toJstIso(f.end.value);if(!s||!t||!current){say('invalid');return;}
+ if(await run(api.addSlot(current.id,{startsAt:s,endsAt:t,capacity:Number(f.capacity.value)}))){await loadSlots();draw();}});
+$('host-slot-form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;const s=toJstIso(f.start.value),t=toJstIso(f.end.value);if(!s||!t){say('invalid');return;}
+ if(await run(api.addHostSlot({startsAt:s,endsAt:t}))){hostSlots=(await api.listHostSlots()).data?.slots||[];draw();}});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ const svc=id=>services.find(s=>s.id===id);
+ let r=null;b.disabled=true;
+ try{
+  if(d.edit)fillService(svc(d.edit));
+  else if(d.slots){current=svc(d.slots);await loadSlots();draw();}
+  else if(d.publish||d.suspend||d.archive){const to=d.publish?'published':d.suspend?'suspended':'archived';
+   if(to==='archived'&&!confirm(lang==='ja'?'アーカイブすると編集できません。よろしいですか？':'Archived services cannot be edited. Continue?'))return;
+   r=await run(api.setServiceStatus(d.publish||d.suspend||d.archive,to));if(r){await loadServices();draw();}}
+  else if(d.slotStatus){r=await run(api.updateSlot(d.slot,{status:d.slotStatus}));if(r){await loadSlots();draw();}}
+  else if(d.slotCapacity){const v=Number(prompt(lang==='ja'?'新しい定員（1〜1000）':'New capacity (1-1000)'));if(!Number.isInteger(v)||v<1||v>1000){say('invalid');return;}
+   r=await run(api.updateSlot(d.slotCapacity,{capacity:v}));if(r){await loadSlots();draw();}}
+  else if(d.closeHost){r=await run(api.closeHostSlot(d.closeHost));if(r){hostSlots=(await api.listHostSlots()).data?.slots||[];draw();}}
+  else if(d.decide){
+   if(d.decision==='declined'&&!confirm(lang==='ja'?'この申請を拒否しますか？':'Decline this request?'))return;
+   r=await run(api.decide(d.decide,d.party,d.decision));if(r){requests=(await api.listRequests()).data?.requests||[];draw();}}
+ }finally{b.disabled=false;}
+});
+const init=async()=>{
+ if(!live){say('disabled');for(const el of document.querySelectorAll('form button,#reload'))el.disabled=true;draw();return;}
+ try{
+  const [rg,sp]=await Promise.all(['/v1/regions?limit=100','/v1/sports?limit=100'].map(p=>fetch(DEV_ORIGIN+p,{credentials:'omit'}).then(r=>r.ok?r.json():{items:[]})));
+  for(const sel of document.querySelectorAll('select[name=regions],select[name=region]')){sel.add(new Option('fuji','fuji'));for(const x of rg.items||[])if(x.external_id!=='fuji')sel.add(new Option(x.name+' ('+x.external_id+')',x.external_id));}
+  for(const sel of document.querySelectorAll('select[name=sports],select[name=sport]'))for(const x of sp.items||[])sel.add(new Option(x.name,x.code));
+ }catch{}
+ if(!(await auth.getToken())){say('signed_out');draw();return;}
+ await refresh();
+};
+draw();await init();
+</script></body></html>
